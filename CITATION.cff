@@ -1,13 +1,14 @@
 cff-version: 1.2.0
-message: "Please cite the preprint using the preferred citation below."
+message: "Please cite the archived Zenodo preprint using the version DOI below."
 title: "Hausdorff dimensions of the complex Riemann curve and its graphs"
 authors:
   - family-names: "Iuzhakov"
     given-names: "Timofei"
     email: "yuzhakovtimofei@gmail.com"
-version: "1.0.0"
+version: "1.1.0"
+doi: "10.5281/zenodo.25130248"
 date-released: "2026-12-12"
-url: "https://github.com/ppadfoot/riemann-curve-dimension"
+url: "https://doi.org/10.5281/zenodo.25130248"
 repository-code: "https://github.com/ppadfoot/riemann-curve-dimension"
 keywords:
   - Riemann's non-differentiable function
@@ -24,9 +25,12 @@ preferred-citation:
       given-names: "Timofei"
       email: "yuzhakovtimofei@gmail.com"
   title: "Hausdorff dimensions of the complex Riemann curve and its graphs"
-  version: "1.0.0"
+  version: "1.1.0"
+  doi: "10.5281/zenodo.25130248"
   year: 2026
   month: 12
   date-released: "2026-12-12"
-  url: "https://github.com/ppadfoot/riemann-curve-dimension"
-  notes: "Preprint, version 1.0.0."
+  url: "https://doi.org/10.5281/zenodo.25130248"
+  publisher:
+    name: "Zenodo"
+  notes: "Preprint, version 1.1.0."

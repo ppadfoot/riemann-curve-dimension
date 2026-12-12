@@ -2,8 +2,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
-\usepackage{microtype,booktabs,xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,xcolor}
 \definecolor{inklink}{HTML}{174C66}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,bookmarksnumbered=true]{hyperref}
 \usepackage{enumitem}
@@ -56,12 +56,12 @@
 \author{Timofei Iuzhakov\\[3pt]
  \small\href{mailto:yuzhakovtimofei@gmail.com}{\texttt{yuzhakovtimofei@gmail.com}}
  \enspace\textbar\enspace
- \href{https://github.com/ppadfoot/riemann-curve-dimension}{\small Manuscript and source on GitHub}}
-\date{\normalsize Preprint, version 1.0.0 \enspace$\cdot$\enspace 12 December 2026}
+ \href{https://github.com/ppadfoot/riemann-curve-dimension}{\small GitHub repository}}
+\date{\normalsize Preprint, version 1.1.0 \enspace$\cdot$\enspace 12 December 2026 \enspace$\cdot$\enspace \href{https://doi.org/10.5281/zenodo.25130248}{doi:10.5281/zenodo.25130248}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $R(t)=\sum_{n\ge1}n^{-2}\exp(2\pi\ii n^2t)$. We prove that the planar image of every interval of positive length has Hausdorff dimension $4/3$. The graph in three-space has the same dimension, and the graph of every nonzero real linear projection has dimension $5/4$. The formulas hold on bounded Borel sets of positive length and persist under additive Lipschitz perturbations. The natural measures are exact dimensional, and the Hausdorff measure at each critical dimension is zero. Jacobi's transformation law gives exact rescalings indexed by continued fractions. We compute the conditional entropy of one digit by relating the covariance of parameter derivatives on a fibre to the information gained as Gaussian noise decreases. A counting argument transfers the result to the original curve. Finally, a compact time set of dimension $1/3$ contradicts the three Hausdorff dimension formulas in Conjecture~6.2(i) of Lai, Lau and Zhang for arbitrary Borel sets.
+Let $R(t)=\sum_{n\ge1}n^{-2}\exp(2\pi\ii n^2t)$. We prove that the planar image of every interval of positive length has Hausdorff dimension $4/3$. The space graph has the same dimension, and the graph of every nonzero real linear projection has dimension $5/4$. The formulas hold on bounded Borel sets of positive length and persist under additive Lipschitz perturbations. The pushforwards of normalized length are exact dimensional. Each set has zero Hausdorff measure at its critical dimension. Jacobi's transformation law gives exact rescalings indexed by continued fractions. We compute the conditional entropy of one digit by relating the covariance of parameter derivatives on a fibre to the information gained as Gaussian noise decreases. A counting argument transfers the result to the original curve. Finally, a compact time set of dimension $1/3$ contradicts the three Hausdorff dimension formulas in Conjecture~6.2(i) of Lai, Lau and Zhang at $a=b=2$ for arbitrary Borel sets.
 \end{abstract}
 
 \noindent\small\textit{2020 Mathematics Subject Classification.} Primary 28A80. Secondary 26A27, 37A35, 42A32.\normalsize
@@ -105,15 +105,23 @@ There is a compact $E\subset[0,1]$ for which
 \]
 Thus all three predictions, each equal to $4/9$ on this set, fail simultaneously.
 \end{mainresult}
-Theorem~\ref{thm:exception} concerns part (i) of the conjecture. The construction imposes no equality between the box and Hausdorff dimensions of the time set.
+This disproves the universal assertion in part (i) at $a=b=2$. Part (iii) has an additional hypothesis on the box dimension of $E$. In our construction the proportion of free ternary digits has limsup one, so the upper box dimension of $E$ is one (Section~\ref{sec:exception}).
 
 \subsection{Earlier work}
-Chamizo and C\'ordoba~\cite{CC} obtained the box dimension $5/4$ of the classical sine graph. For the complex trajectory arising in vortex filament dynamics, Eceizabarrena~\cite[Theorem~1.1]{E} proved bounds of $1$ and $4/3$ for the Hausdorff dimension. His equations (3)--(5) relate that trajectory to \eqref{eq:R} by rescaling, translation and a linear term. The perturbation statement in Theorem~\ref{thm:main} therefore covers this normalization as well. The distinction between rational points of different parities plays an important role in the local behaviour of Riemann's function. See, for instance, Broucke and Vindas~\cite{BV}. We derive the estimates used below directly from the transformation laws of the three Jacobi theta constants.
+For the real and imaginary parts, the box dimension $5/4$ is known from work of Chamizo and C\'ordoba~\cite{CC} and Chamizo and Ubis~\cite{CU}. See also the discussion in the introduction to~\cite{LLZ}. The scalar graph problem here concerns the corresponding Hausdorff lower bound for each nonzero real projection.
+
+Eceizabarrena~\cite[Theorem~1.1]{E} bounded the Hausdorff dimension of the complex trajectory arising in vortex filament dynamics between $1$ and $4/3$. In the notation of equations (3)--(5) of that paper, the trajectory is
+\[
+ \phi(t)=\ii t+\frac{R(0)-R(-2\pi t)}{2\pi^2}.
+\]
+The linear term is harmless for graph dimensions by a shear. For the image, a shear of the space graph need not preserve the dimension of its projection. The Lipschitz perturbation in Theorem~\ref{thm:main} deals with this term directly and gives the matching lower bound for $\phi$.
+
+Parity determines which rational points have a square-root term in their local expansions. Broucke and Vindas~\cite[Theorem~3.2]{BV} give a uniform remainder estimate that also implies the bound used in Section~\ref{sec:exception}. We derive that bound directly from the transformation laws of the three Jacobi theta constants.
 
 The related problems for cosine, tent and complex exponential series with geometric frequencies are studied in~\cite{W,T,CW}. The idea of transferring a stationary estimate to a prescribed initial condition occurs there as well. Here the frequencies are squares. Continued fractions supply the successive changes of scale, and a covariance identity replaces the estimates on families of slopes. The proofs below do not use a dimension theorem for geometric frequencies.
 
 \subsection{How the lower estimates arise}
-A continued-fraction cylinder with denominator $q$ has length comparable to $q^{-2}$. Its image has scale $q^{-3/2}$. To turn their ratio of logarithms into a lower dimension bound, we must control how many cylinders can meet the same small disc.
+A continued-fraction cylinder with denominator $q$ has length comparable to $q^{-2}$. Its image has scale $q^{-3/2}$. To turn their ratio of logarithms into a lower dimension bound, we must control how many cylinder images can meet the same small disc.
 
 The rescaled curve depends on a parameter $y$ determined by the past digits. At stationarity let $s$ record this parameter and a finite state, $a$ the next digit and $V$ the observed value. In the plane the observation retains the entire digit entropy. In a real projection it retains three quarters. More precisely, with $\chi=H(a\mid s)$ we prove
 \begin{equation}\label{eq:preview}
@@ -123,7 +131,7 @@ The rescaled curve depends on a parameter $y$ determined by the past digits. At 
  \chi/4&\text{for a real projection}.
  \end{cases}
 \end{equation}
-The proof has three steps.
+Here the observation comes from the stationary family of rescaled curves. The proof has three steps.
 \begin{enumerate}[leftmargin=*,label=(\roman*)]
 \item Distinct arguments with the same value almost surely have different derivatives with respect to $y$. The conditional covariance of these derivatives has either zero or full rank. A rotation through $\pi/4$ rules out rank one in the plane.
 \item With full rank, decreasing the noise in a Gaussian observation reveals information at the full ambient rate. The resulting information per digit would be $3\chi/2$ in the plane, exceeding the available $\chi$. On the line it is $3\chi/4$.
@@ -179,7 +187,7 @@ Let $\mathcal U$ be the group of rotations through integer multiples of $\pi/4$ 
 \[
  P_a(i,O)=(\tau^a\sigma(i),O U_{i,a}).
 \]
-Work on any orbit $\cO$ under these permutations. Each inverse is a positive power, so every state of the orbit can be reached from any other by a finite word. All three indices occur. Indeed, digit $1$ takes $3$ to $4$, every digit takes $4$ to $2$, and digits $1,2$ take $2$ to $3,4$, respectively.
+Work on any orbit $\cO$ under these permutations. Each inverse is a positive power of its permutation, so every state of the orbit can be reached from any other by a finite word. All three indices occur. Indeed, digit $1$ takes $3$ to $4$, every digit takes $4$ to $2$, and digits $1,2$ take $2$ to $3,4$, respectively.
 
 Fix $P$ equal to the identity of $\C=\R^2$ or a unit real linear functional. Write $d=2$ or $1$ accordingly. For $s=(k,y)$ define
 \[
@@ -242,7 +250,7 @@ All logarithms are natural. Write $H$ for discrete entropy, including entropy co
  \chi=2\E_m\log(a+y),\qquad H_m(a\mid s)=\chi,\qquad
  \E_m L(s,a)=3\chi/4.
 \end{equation}
-Indeed, $0<\chi<\infty$ by $p_a=O(a^{-2})$ uniformly in $y$. In $-\log p_a(y)$ the correction to $2\log(a+y)$ is $\log(1+b_a(y))-\log(1+y)$, of mean zero.
+Indeed, $\chi>0$ since $a+y>1$ almost surely, and $\chi<\infty$ by $p_a=O(a^{-2})$ uniformly in $y$. In $-\log p_a(y)$ the correction to $2\log(a+y)$ is $\log(1+b_a(y))-\log(1+y)$, of mean zero.
 
 \subsection{Coincidences and their derivatives}
 \begin{lemma}\label{lem:nonconstant}
@@ -269,7 +277,7 @@ For $m$-almost every $(k,x,y)$ no $z\in[0,1]$ distinct from $x$ satisfies both
 \begin{proof}
 Fix $k,x$ and put $D(y,z)=f_{(k,y)}(z)-f_{(k,y)}(x)$. For each $z\ne x$ this real analytic function of $y$ is not identically zero. Otherwise the Taylor coefficients of $w_y$ at $y=0$ give $\int_x^z t^n\dd (POF_i)(t)=0$ for every $n\ge0$. Polynomials are dense in $C^1$ by approximation of the derivative followed by integration. The functional is continuous in that norm by \eqref{eq:weight}. Testing against smooth functions supported between the endpoints gives a zero distributional derivative there, contrary to Lemma~\ref{lem:nonconstant}.
 
-At a coincidence as in the statement let $l\ge2$ be the first order with $\partial_y^l D\ne0$ and choose a component $D_j$ with nonzero derivative of this order. Set
+We next rule out multiple zeros even though the competing endpoint $z$ ranges over a continuum. At a coincidence as in the statement let $l\ge2$ be the first order with $\partial_y^l D\ne0$ and choose a component $D_j$ with nonzero derivative of this order. Set
 \[
  c(y,z)=\frac{\partial_y^{l-1}w_y(z)}{w_y(z)},\qquad
  B(y,z)=\partial_y^{l-1}D_j(y,z)-c(y,z)D_j(y,z).
@@ -279,7 +287,7 @@ The key cancellation restores differentiability in the endpoint. Indeed,
  B(y,z)=\int_x^z c(y,t)\dd_t D_j(y,t)-c(y,z)D_j(y,z)
        =-\int_x^z \partial_t c(y,t)D_j(y,t)\dd t .
 \]
-Thus $B$ is $C^1$. At the point in question $B=\partial_z B=0$, whereas $\partial_y B=\partial_y^l D_j\ne0$. Locally $B=0$ has the form $y=h(z)$ with $h$ of class $C^1$. Every coincidence of this order and component in that chart gives a critical value of $h$. These values have length zero by the one-dimensional Sard theorem. Use a countable subcover of charts for each $l,j$. The endpoints $z=0,1$ are handled separately by analyticity in $y$. Finally, the existence condition is measurable by projecting the compact sets with $|z-x|\ge1/n$ in the closed parameter cube. Fubini's theorem finishes the proof.
+The right side is $C^1$ in $(y,z)$ by continuity of $D_j$ and $\partial_y D_j$. In particular $\partial_zB=-(\partial_z c)D_j$, with no derivative of $F_i$ required at $z$. At the point in question $B=\partial_z B=0$, whereas $\partial_y B=\partial_y^l D_j\ne0$. Locally $B=0$ has the form $y=h(z)$ with $h$ of class $C^1$. Every coincidence of this order and component in that chart gives a critical value of $h$. These values have length zero by the one-dimensional Sard theorem. Use a countable subcover of charts for each $l,j$. The endpoints $z=0,1$ are handled separately by analyticity in $y$. Finally, the existence condition is measurable by projecting the compact sets with $|z-x|\ge1/n$ in the closed parameter cube. Fubini's theorem finishes the proof.
 \end{proof}
 
 \subsection{The conditional covariance}
@@ -302,7 +310,12 @@ The map $(s,a)\mapsto s'$ is invertible modulo null sets, so $\sigma(s,V,a)=\sig
 \[
  \Cov(G\mid s,V,a)=e^{-2L}b'_a(y)^2 C(s',V').
 \]
-The conditional law given $s,V$ is a countable mixture over $a$. For each component of positive weight the direction space can only decrease on conditioning further. As the scalar above is nonzero,
+For almost every observation $(s,V)$, the total covariance formula gives
+\[
+ C(s,V)=\sum_{a\ge1}p_a^*\, C_a
+        +\Cov(\E[G\mid s,V,a]\mid s,V).
+\]
+Here $p_a^*$ is the posterior probability of digit $a$, and $C_a$ is the covariance in that component. All terms are positive semidefinite. Every vector in the kernel of the left side belongs to the kernel of each component with positive weight. Almost surely the sampled digit has positive weight, since the alphabet is countable. The scalar in the formula for the component covariance is nonzero. Taking orthogonal complements gives
 $\range C(s',V')\subseteq\range C(s,V)$ almost surely. Their dimensions have equal expectations, hence the ranges agree. The orthogonal projector onto the range is measurable, for instance by taking the limit of $C(C+\eps I)^{-1}$. Ergodicity forces the range to be a fixed subspace $D$.
 
 When $d=2$, changing $O$ simply rotates or reflects the pair consisting of the observation and its derivative. Conditioning on $O F_{i,y}(x)$ is equivalent, at fixed state, to conditioning on $F_{i,y}(x)$. The law of $x,y$ is the same at all finite states. The orbit contains $(4,O)$ and $(4,O U_{4,1}U_{2,2})$. Comparing the two conditional ranges at almost every common $(x,y)$ shows that $O^{-1}D$ is invariant under rotation by $-\pi/4$. It cannot be a line. For $d=1$ the dichotomy is immediate once the range is constant.
@@ -311,7 +324,7 @@ If $D=\{0\}$, two independent draws of the argument conditional on $s,V$ agree i
 \end{proof}
 
 \section{An estimate for Gaussian observations}\label{sec:noise}
-We now relate variation within a fibre to information at small scales. The observation $V$ can have a singular distribution at fixed $s$. We differentiate only after adding noise.
+We now relate variation within a fibre to information at small scales. The observation $V$ can have a singular distribution at fixed $s$. We differentiate only after adding noise. The main point is to control the predictable part of this noise in the directions in which the derivatives of the coincident branches vary.
 
 Let $Z$ be an independent standard Gaussian vector in $\R^d$. For $r>0$ put
 \[
@@ -362,7 +375,13 @@ Take $A=\mu$. In the next formula $b$ and its partial derivative are evaluated a
 \end{align}
 Indeed, replace $(\zeta\cdot G)K$ by $r\partial_y K-r\beta K$ and move the derivative onto $(G-b)^{\mathsf T}M_r(s,z)$. Here $\mathcal B_r$ is the difference of the integrals of $(G-b)^{\mathsf T}M_r K$ in $x,z$ at $y=1,0$, averaged over $k$. It is bounded uniformly in $r$ for fixed $b$ by the endpoint bounds above. The other integrals are absolutely convergent by \eqref{eq:moments}. Since $\partial_yG$ is bounded, the second line of \eqref{eq:parts} tends to zero for fixed $b$.
 
-In the first term on the right, $G$ may be replaced by $\mu$ exactly. Indeed $D_r$ is measurable with respect to $(s,V,Z)$ and $\E[G\mid s,V,Z]=\mu$ by independence. Thus the limsup of the absolute value of this term is at most $C_1\eta$ by \eqref{eq:moments} and \eqref{eq:approx}. On the left the cost of replacing $b$ by $\mu$ has limsup at most $C_2\eta$, since $\|M(Z\cdot G)\|_2$ is bounded. Let $\eta\downarrow0$. Conditioning on $(s,V,Z)$ gives
+It is important that the conditional mean $\mu$ need only be measurable. Take the derivative with the smooth $b$ fixed. In the first term on the right, $D_r$ is measurable with respect to $(s,V,Z)$ and $\E[G\mid s,V,Z]=\mu$ by independence. Thus
+\[
+ \big|\E[(G-b)^{\mathsf T}D_r]\big|
+ =\big|\E[(\mu-b)^{\mathsf T}D_r]\big|
+ \le \|\mu-b\|_2\,\|D_r\|_2 .
+\]
+The limsup is at most $C_1\eta$ by \eqref{eq:moments} and \eqref{eq:approx}. On the left the cost of replacing $b$ by $\mu$ has limsup at most $C_2\eta$, since $\|M(Z\cdot G)\|_2$ is bounded. Let $\eta\downarrow0$. Conditioning on $(s,V,Z)$ gives
 \[
  \E[M^{\mathsf T} C Z]
  =\E[(G-\mu)^{\mathsf T}M(Z\cdot G)]\longrightarrow0 .
@@ -405,7 +424,7 @@ $\partial_t h=-r^2\Delta_z h$ and $r\nabla_z\log h=-M_r(s,z)$. Hence
 \end{equation}
 Indeed, differentiating $-\int h\log h$ and integrating by parts gives the negative integral, and $\partial_t h_{\rm dif}(rZ)=-d$. On compact $t$-ranges the derivatives have Gaussian tails and $|\log h|$ grows at most quadratically, by the bounded support of the centres. These bounds justify the operations.
 
-The chain rule and Lemma~\ref{lem:ergodic} give
+The digit $a$ is a function of $x$. The chain rule gives $J_s(t)=B_s(t)+I_s(x;Q_r\mid a)$, where the last term averages over the digit at fixed $s$. By Lemma~\ref{lem:ergodic},
 \[
  J_s(t)=B_s(t)+\sum_a p_a(y)J_{s_a}(t-L(s,a)).
 \]
@@ -414,9 +433,14 @@ Given the digit, $x$ and $Tx$ determine one another. Subtracting the translation
  \E_m B_s(t)=\E_m[J_{s_a}(t)-J_{s_a}(t-L)]
             =\E_m\int_0^L J'_{s_a}(t-u)\dd u\le\frac{3d\chi}{4}.
 \end{equation}
-If the covariance has full rank, this bound becomes an equality in the limit $t\to\infty$. For each fixed $u\ge0$ the expectation of $\one_{\{L\ge u\}}(d-J'_{s_a}(t-u))$ is at most $\E_m[d-J'_s(t-u)]$, tending to zero by Proposition~\ref{prop:noise}. The integrable majorant in $u$ is $d\,\PP_m(L\ge u)$. This argument allows dependence between $s_a$ and $L$.
+To see precisely when the bound is sharp, set $\Delta_s(t)=d-J_s'(t)\in[0,d]$. By Tonelli's theorem,
+\[
+ \frac{3d\chi}{4}-\E_m B_s(t)
+ =\int_0^\infty \E_m\big[\one_{\{L\ge u\}}\Delta_{s_a}(t-u)\big]\dd u.
+\]
+There is no independence hypothesis on $L$ and the new state $s_a$. For fixed $u$ the integrand is at most $\E_m\Delta_{s_a}(t-u)=\E_m\Delta_s(t-u)$ by stationarity. By \eqref{eq:info} the last expression is $\E|M_{e^{u-t}}(s,Q_{e^{u-t}})|^2$. If the covariance has full rank, Proposition~\ref{prop:noise} makes this tend to zero. The integrand is also at most $d\,\PP_m(L\ge u)$, whose integral is $3d\chi/4$. Dominated convergence proves sharpness in this case.
 
-The left side tends to $I_m(a;V\mid s)=\chi-h_*$. To see this, combine all digits larger than $K_0$ into one class. If $\pi(s,V)$ is the corresponding vector of conditional probabilities, the posterior given $s,Q_r$ is $\E[\pi(s,V)\mid s,Q_r]$. Its $L^2$ distance to $\pi(s,V)$ tends to zero by the best approximation property and \eqref{eq:approx}. Entropy is bounded and continuous on this finite simplex. The error from combining the tail is bounded by the conditional entropy of refining that class, at most $\E_m\sum_{a>K_0}-p_a(y)\log p_a(y)$ for sufficiently large $K_0$. This tends to zero uniformly in the noise level.
+It remains to identify the limit of $\E_m B_s(t)$ in both rank cases. We claim that it tends to $I_m(a;V\mid s)=\chi-h_*$. To see this, combine all digits larger than $K_0$ into one class. If $\pi(s,V)$ is the corresponding vector of conditional probabilities, the posterior given $s,Q_r$ is $\E[\pi(s,V)\mid s,Q_r]$. Its $L^2$ distance to $\pi(s,V)$ tends to zero by the best approximation property and \eqref{eq:approx}. Entropy is bounded and continuous on this finite simplex. The error from combining the tail is bounded by the conditional entropy of refining that class, at most $\E_m\sum_{a>K_0}-p_a(y)\log p_a(y)$ for sufficiently large $K_0$. This tends to zero uniformly in the noise level.
 
 For $d=2$, full rank would give $\chi-h_*=3\chi/2>\chi$. Thus Proposition~\ref{prop:rank} gives zero rank and $h_*=0$. For $d=1$, zero rank would imply $h_*=0$, contradicting $\chi-h_*\le3\chi/4$. Full rank now gives the asserted $\chi/4$.
 \end{proof}
@@ -442,7 +466,12 @@ Fix $k$ and start at $y_0=0$. Let $x_j=T^j x$, $a_{j+1}=\lfloor1/x_j\rfloor$, $s
  \frac{2\log q_N}N\longrightarrow\chi,\qquad
  \frac1N\sum_{j=0}^{N-1}-\log\pi_{a_{j+1}}(s_j,V_j)\longrightarrow b .
 \end{equation}
-Indeed, Birkhoff's theorem gives the two limits for $m$-typical initial data using the functions $2\log(a+y)$ and $-\log\pi_a(s,V)$. At fixed $k$, almost every $x$ admits such an initial $y$ by Fubini's theorem. Changing that $y$ to zero leaves the digits, $k_j$ and $x_j$ unchanged. The two $y_j$ coordinates converge to each other uniformly in the digits by the reversed cylinder bound. The first function changes by at most twice their distance. For the second use $\omega$ and the uniform bound on $\partial_y f_s(x)$. Averaging these differences and using \eqref{eq:cylinder} proves \eqref{eq:generic}. For $m_N=\lfloor3N/4\rfloor$ the second average over $m_N\le j<N$ has the same limit, by subtracting two initial sums.
+Indeed, Birkhoff's theorem gives the two limits for $m$-typical initial data using the functions $2\log(a+y)$ and $-\log\pi_a(s,V)$. At fixed $k$, almost every $x$ admits such an initial $y$ by Fubini's theorem and positivity of the density. Changing that $y$ to zero leaves the digits, $k_j$ and $x_j$ unchanged. More explicitly, $y_j(y)=b_{a_j}\circ\cdots\circ b_{a_1}(y)$, so
+\[
+ |y_j(y)-y_j(0)|\le |I_{a_j\ldots a_1}|
+ \le \mathsf{F}_{j+1}^{-2},
+\]
+where $\mathsf{F}_j$ is the Fibonacci sequence with $\mathsf{F}_1=\mathsf{F}_2=1$. The first function changes by at most twice their distance. For the second use $\omega$ and the uniform bound on $\partial_y f_s(x)$. Averaging these differences and using \eqref{eq:cylinder} proves \eqref{eq:generic}. For $m_N=\lfloor3N/4\rfloor$ the second average over $m_N\le j<N$ has the same limit, by subtracting two initial sums.
 
 \subsection{One distribution on words for each ball}
 Let $g_0:[0,1]\to\R^d$ be Lipschitz and $F=f_{(k,0)}+g_0$. Fix small $\delta,\eps>0$ and put
@@ -469,7 +498,7 @@ Here $q_j\le q_N$ and $x,b_u(0)\in I_u$. The average error in the negative log p
 \[
  \frac1N\sum_{j=0}^{N-1}\omega\big(e^{-\delta N/4}+\Lip(g_0)\mathsf{F}_{j+1}^{-1/2}\big)=o(1),
 \]
-where $\mathsf{F}_j$ denotes the Fibonacci sequence with $\mathsf{F}_1=\mathsf{F}_2=1$. Separate a fixed initial segment, let $N$ grow, and then increase the length of that segment. The estimate is uniform over all centres and admissible words. For the last part the bound increases by at most $N/(N-m_N)\le4$.
+uniformly over the centre and the word. To see the convergence, separate a fixed initial segment, let $N$ grow, and then increase the length of that segment. For the last $N-m_N$ steps the bound increases by at most $N/(N-m_N)\le4$.
 
 At node $u$ assign the children the probabilities $\pi_a(s_u,z_u)$. The sum of the products along all words of any fixed depth is one, by successive summation. The same holds for continuations from a given node. This normalization works because $z_u$ depends only on the prefix and the chosen centre.
 
@@ -479,11 +508,13 @@ For $d=2$ each word of length $N$ containing a point of $A_l\cap F^{-1}(B(z,r_N)
  \big|A_l\cap F^{-1}(B(z,r_N))\big|\le e^{-(\chi-\delta-3\eps)N}.
 \end{equation}
 
-For $d=1$ consider a ball of radius $r_N$ about $(t,z)$ on the graph. Every admissible cylinder of depth $m_N$ has length at least $\tfrac12e^{-(\chi+\delta)m_N}$, which exceeds $2r_N$ for large $N$. The horizontal interval meets at most two such cylinders since their interiors are disjoint. From each of these prefixes every admissible continuation has product at least $\exp(-(N-m_N)(\chi/4+3\eps))$. Thus
+For $d=1$ consider a ball of radius $r_N$ about $(t,z)$ on the graph. Every admissible cylinder of depth $m_N$ has length at least $\tfrac12e^{-(\chi+\delta)m_N}$, which exceeds $2r_N$ for large $N$. Indeed the ratio of this lower bound to $2r_N$ is at least $\tfrac14 e^{\delta N/4}$. The horizontal interval meets at most two admissible cylinders. If it met three, the middle cylinder would lie inside an interval shorter than itself. From each of these prefixes every admissible continuation has product at least $\exp(-(N-m_N)(\chi/4+3\eps))$. Thus
 \begin{equation}\label{eq:mass1}
  \big|\{x\in A_l:(x,F(x))\in B((t,z),r_N)\}\big|
  \le 2\exp\big(-(\chi-\delta)N+(N-m_N)(\chi/4+3\eps)\big).
 \end{equation}
+
+Here $0\le N-m_N-N/4<1$, so rounding contributes only a bounded factor to \eqref{eq:mass1}. Only the last quarter of the digits contributes to the exponential upper bound on the number of words. The conditional entropy per such digit is $\chi/4$. The correction in the exponent per step is therefore $\chi/16$ in the limit.
 
 Successive radii have constant ratio. Given any positive-length Borel subset of $[0,1]$, restrict length to a compact subset of positive length in its intersection with some $A_l$. Equations \eqref{eq:mass2} and \eqref{eq:mass1} give ball mass bounds $Cr^s$ for the respective pushforwards, with exponents
 \[
@@ -498,10 +529,10 @@ Take $k=(3,\Id)$. For $0\le x\le1$,
 \[
  (R+g)(x/2)=\frac{\pi\ii}{2} F_3(x)+R(0)-\frac{\pi\ii}{2}x+g(x/2).
 \]
-The additional term is Lipschitz. A nonzero real linear functional composed with a linear similarity is a nonzero multiple of a unit functional. The corresponding coordinate changes on graphs are bi-Lipschitz. Use $R(1-t)=\overline{R(t)}$ on the other half of the period, adjusting the functional and perturbation. Periodicity of $R$ reduces a bounded interval to finitely many such pieces. At least one meets $E$ in positive length. This proves \eqref{eq:dimensions}.
+The sum of the last three terms is Lipschitz. A nonzero real linear functional composed with a linear similarity is a nonzero multiple of a unit functional. The corresponding coordinate changes on graphs are bi-Lipschitz. Use $R(1-t)=\overline{R(t)}$ on the other half of the period, adjusting the functional and perturbation. Periodicity of $R$ reduces a bounded interval to finitely many such pieces. At least one meets $E$ in positive length. This proves \eqref{eq:dimensions}.
 
 \section{Box dimensions and natural measures}\label{sec:boxes}
-Let $N_r$ denote covering number by balls of radius $r$. By Parseval's identity, for $0<u\le1$,
+Let $N_r(A)$ be the least number of radius-$r$ balls needed to cover $A$. By Parseval's identity, for $0<u\le1$,
 \begin{equation}\label{eq:parseval}
  \int_0^1|R(t+u)-R(t)|^2\dd t
  \le C\sum_{n\ge1}\min\{u^2,n^{-4}\}\le C'u^{3/2},
@@ -514,7 +545,7 @@ Partition the circle into intervals $I$ of length $h=2^{-m}$ with a common shift
  \left(\E_{\rm shift}\sum_I(\osc_I R)^2\right)^{1/2}
  \le C'\sum_{j\ge0}u_j^{1/4}\le C''h^{1/4}.
 \]
-Choose a shift with sum of squares no larger than the mean. Cutting at period boundaries and adding a Lipschitz perturbation gives a partition of any bounded interval into $O(h^{-1})$ pieces of length at most $h$ with $\sum_I(\osc_I f)^2=O(h^{1/2})$.
+Choose a shift for which the sum of squared oscillations is no larger than its mean. Cutting at period boundaries and adding a Lipschitz perturbation gives a partition of any bounded interval into $O(h^{-1})$ pieces of length at most $h$ with $\sum_I(\osc_I f)^2=O(h^{1/2})$.
 
 For the complex graph take $h\asymp r^{4/3}$ with $h\le r$. For the scalar graph take $h\asymp r$ with $h\le r$. Cover the vertical range on each interval by balls at scale $r$. Using Cauchy--Schwarz in the scalar case gives, with the respective choices of $h$,
 \begin{align*}
@@ -553,10 +584,10 @@ Cover the scalar graph by squares of side $w$ at a cost in dimension $5/4$ bound
 \[
  C(1+w^{-1/4}A^{-3/4})w^{5/4}\le C'w(A^{-3/4}+\delta^{1/4}).
 \]
-These $J$ form a Vitali cover of a full-length set. Choose disjoint intervals covering almost the whole unit interval. Their lengths sum to at most one. The remaining null set contributes zero critical measure by Lemma~\ref{lem:upper}. All covering diameters tend uniformly to zero with $\delta$. First let $\delta\downarrow0$, then $A\to\infty$. Projection gives the assertion for the planar image. The changes of coordinates in Section~\ref{sec:normal} preserve vanishing of the critical measures. This completes the proof of Theorem~\ref{thm:main}.
+For fixed $A$ the visits occur at unbounded depths and hence on intervals of arbitrarily small diameter. Thus these $J$ form a Vitali cover of a full-length set. Choose disjoint intervals covering almost the whole unit interval. Their lengths sum to at most one. The remaining null set contributes zero critical measure by Lemma~\ref{lem:upper}. All covering diameters tend uniformly to zero with $\delta$. First let $\delta\downarrow0$, then $A\to\infty$. Projection gives the assertion for the planar image. The changes of coordinates in Section~\ref{sec:normal} preserve vanishing of the critical measures. This completes the proof of Theorem~\ref{thm:main}.
 
 \section{A compact exceptional set of times}\label{sec:exception}
-We use the same estimate \eqref{eq:cusp} to prove Theorem~\ref{thm:exception}.
+The proof of Theorem~\ref{thm:exception} needs only the theta identities in Section~\ref{sec:theta} and the local estimate \eqref{eq:cusp}. The entropy argument plays no role in the counterexample.
 
 \begin{lemma}\label{lem:odd}
 If $0<p/q<1$ is reduced with $p,q$ odd and $q\ge3$, then
@@ -573,8 +604,21 @@ Choose the even-length finite continued fraction $u$ for $p/q$, replacing the fi
 \]
 For $M_a=\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)$, checking the two parities of $a$ gives $\ell(M_a^{-1}v)=\tau^a\sigma(\ell(v))$. The second column of $M_u=M_{a_1}\cdots M_{a_n}$ is $(p,q)^{\mathsf T}$. Starting from index $3$, the final index is therefore $\ell(M_u^{-1}(1,1)^{\mathsf T})=\ell(0,1)=4$.
 
-The point $p/q+h=b_u(t)$ has $h=t/(q(q+q_{n-1}t))$ and $0\le t\le2/q$. This follows by solving for $t$ with $h\le q^{-3}$. Now \eqref{eq:F3}, \eqref{eq:cylinder} and \eqref{eq:cusp} give the bound $C(q^{-3/2}t^{3/2}+h)\le C'q^{-3}$.
+The determinant is one. Hence $b_u(t)-p/q=t/(q(q+q_{n-1}t))$. Given $0\le h\le q^{-3}$, solving $b_u(t)=p/q+h$ gives
+\[
+ 0\le t=\frac{q^2h}{1-qq_{n-1}h}\le \frac{1/q}{1-1/q}\le\frac{2}{q}<1 .
+\]
+Now \eqref{eq:F3}, \eqref{eq:cylinder} and \eqref{eq:cusp} give the bound $C(q^{-3/2}t^{3/2}+h)\le C'q^{-3}$.
 \end{proof}
+
+\begin{remark}[Comparison with the rational expansion]
+There is a second way to see the estimate in the preceding lemma. In the normalization of Broucke and Vindas~\cite[(1.2), Theorem~3.2]{BV}, the series is $\varphi=R/(2\pi\ii)$. The fraction $p/(2q)$ is reduced with denominator $2q\equiv2\pmod4$. Both square-root coefficients vanish. With increment $h/2$, their uniform remainder estimate gives
+\[
+ R\left(\frac{p+hq}{2q}\right)-R\left(\frac{p}{2q}\right)
+   =-\frac{\pi\ii h}{2}+O\big(q^{3/2}|h|^{3/2}\big).
+\]
+For $|h|\le q^{-3}$ the linear term and the remainder are both $O(q^{-3})$. This calculation explains the choice of the forced block length in the construction below.
+\end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:exception}]
 Write $x=\sum_{n\ge1}d_n3^{-n}$ with $d_n\in\{0,1,2\}$. Put $k_1=4$ and $k_{j+1}=k_j^2$. At each $k=k_j$ choose $d_k\in\{1,2\}$ so that the numerator $p$ of the prefix of length $k$, with denominator $3^k$, is odd. Exactly one choice works and $3\nmid p$. Set $d_{k+1}=\cdots=d_{3k}=0$. All other digits are free. Let $E$ be the set of numbers $x/2$ so obtained. The admissible sequences form a closed subset of a compact product, hence $E$ is compact.
@@ -584,6 +628,9 @@ Let $F(n)$ count free positions among the first $n$. We have $F(3k_j)=k_j-o(k_j)
 For each $k=k_j$ we have $0\le x-p/3^k\le3^{-3k}$. There are at most $3^k$ prefixes and on each interval both time and the complex value oscillate by at most $C3^{-3k}$ by Lemma~\ref{lem:odd}. This gives an upper bound $1/3$ for all four dimensions in the theorem. The graphs project onto $E$, proving the remaining lower bounds.
 \end{proof}
 
+For completeness, the upper box dimension of this $E$ equals one. With $n=k_j-1$ the earlier forced blocks use $o(n)$ positions, so $F(n)/n\to1$ along this subsequence. There are $3^{F(n)}$ admissible prefixes, all extendible. A ball of radius $3^{-n}$ meets at most a fixed number of the associated intervals of length $3^{-n}/2$. Thus the upper box dimension is at least one, and the reverse bound follows from $E\subset\R$.
+
+\clearpage
 \appendix
 \section{A finite-difference proof of the noise estimate}\label{sec:alternate}
 Here is another derivation of the full-rank conclusion of Proposition~\ref{prop:noise}. It estimates finite differences of weighted densities in place of differentiating the posterior mean.
@@ -657,7 +704,7 @@ $(N+1)\exp(N(H_2(4\xi)+8\xi))$ words. Multiplying by the length bound $e^{-(\chi
 
 \clearpage
 \section*{Acknowledgement of assistance}
-The author used OpenAI's GPT models extensively to develop the arguments, derive and check formulas, and prepare the manuscript. The accompanying scripts test selected identities. The proofs are analytical and do not depend on those computations.
+The author used OpenAI's GPT models extensively to develop the arguments, derive and check formulas, and prepare the manuscript. The scripts in the linked repository test selected identities. The proofs are analytical and do not depend on those computations.
 
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{99}
@@ -672,6 +719,10 @@ F. Broucke and J. Vindas,
 F. Chamizo and A. C\'ordoba,
 Differentiability and dimension of some fractal Fourier series,
 \emph{Adv. Math.} \textbf{142} (1999), 335--354.
+
+\bibitem{CU}
+F. Chamizo and A. Ubis, Some Fourier series with gaps,
+\emph{J. Anal. Math.} \textbf{101} (2007), 179--197.
 
 \bibitem{DLMF}
 NIST Digital Library of Mathematical Functions,
@@ -706,4 +757,3 @@ arXiv:2603.05986v2 (2026), \href{https://arxiv.org/html/2603.05986v2\#S6}{Sectio
 
 \end{thebibliography}
 \end{document}
-

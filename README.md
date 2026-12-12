@@ -2,9 +2,9 @@
 
 Contact email: <yuzhakovtimofei@gmail.com>
 
-**Timofei Iuzhakov** · Preprint v1.0.0 · 12 December 2026
+**Timofei Iuzhakov** · Preprint v1.1.0 · 12 December 2026
 
-[Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://github.com/ppadfoot/riemann-curve-dimension/releases/download/v1.0.0/iuzhakov-riemann-curve-dimension.pdf) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+[Zenodo preprint (DOI 10.5281/zenodo.25130248)](https://doi.org/10.5281/zenodo.25130248) · [Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://zenodo.org/records/25130248/files/iuzhakov-riemann-curve-dimension.pdf?download=1) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
 
 ## The complex Riemann curve
 
@@ -46,17 +46,17 @@ For this same set, all three formulas in [Conjecture 6.2(i) of Lai, Lau and Zhan
 
 ## Reading guide
 
-Page numbers refer to the [16-page PDF](iuzhakov-riemann-curve-dimension.pdf). The links below open the corresponding passages in the LaTeX source for version 1.0.0.
+Page numbers refer to the [17-page PDF](iuzhakov-riemann-curve-dimension.pdf). The links below open the corresponding passages in the LaTeX source for version 1.1.0.
 
 | PDF pages | Section |
 | :---: | --- |
-| 1–2 | [Theorem A](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L79) and [Theorem B](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L100) |
-| 3–4 | [§2 · Theta functions and continued fractions](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L134) |
-| 4–9 | [§3 · Conditional covariance](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L285), [§4 · Gaussian observations](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L313) and [§5 · Digit entropy](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L386) |
-| 9–11 | [§6 · Lower bounds for the original curve](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L424) |
-| 11–13 | [§7 · Box dimensions and natural measures](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L503) and [§8 · Critical Hausdorff measures](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L530) |
-| 13 | [§9 · The compact exceptional set](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L558) |
-| 13–15 | [Appendix A · Finite differences](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L588) and [Appendix B · Direct counting](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.0.0/iuzhakov-riemann-curve-dimension.tex#L637) |
+| 1–2 | [Theorem A](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L79) and [Theorem B](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L100) |
+| 3–4 | [§2 · Theta functions and continued fractions](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L142) |
+| 5–9 | [§3 · Conditional covariance](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L293), [§4 · Gaussian observations](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L326) and [§5 · Digit entropy](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L405) |
+| 10–12 | [§6 · Lower bounds for the original curve](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L448) |
+| 12–13 | [§7 · Box dimensions and natural measures](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L534) and [§8 · Critical Hausdorff measures](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L561) |
+| 13–14 | [§9 · The compact exceptional set](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L589) |
+| 15–16 | [Appendix A · Finite differences](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L635) and [Appendix B · Direct counting](https://github.com/ppadfoot/riemann-curve-dimension/blob/v1.1.0/iuzhakov-riemann-curve-dimension.tex#L684) |
 
 ## Companion papers
 
@@ -92,9 +92,9 @@ The author used OpenAI's GPT models extensively to develop the arguments, derive
 
 ## How to cite this preprint
 
-Iuzhakov, Timofei (2026). *Hausdorff dimensions of the complex Riemann curve and its graphs*. Preprint, version 1.0.0. [GitHub](https://github.com/ppadfoot/riemann-curve-dimension)
+Iuzhakov, Timofei (2026). *Hausdorff dimensions of the complex Riemann curve and its graphs* (preprint, version 1.1.0). Zenodo. [DOI 10.5281/zenodo.25130248](https://doi.org/10.5281/zenodo.25130248)
 
-[View BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+[View BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [GitHub release v1.1.0](https://github.com/ppadfoot/riemann-curve-dimension/releases/tag/v1.1.0)
 
 ```bibtex
 @unpublished{iuzhakov2026riemanncurve,
@@ -103,8 +103,9 @@ Iuzhakov, Timofei (2026). *Hausdorff dimensions of the complex Riemann curve and
   year     = {2026},
   month    = dec,
   date     = {2026-12-12},
-  note     = {Preprint, version 1.0.0},
-  url      = {https://github.com/ppadfoot/riemann-curve-dimension},
+  note     = {Zenodo preprint, version 1.1.0},
+  doi      = {10.5281/zenodo.25130248},
+  url      = {https://doi.org/10.5281/zenodo.25130248},
   keywords = {Riemann's non-differentiable function, Hausdorff dimension,
               Jacobi theta functions, continued fractions, conditional entropy}
 }
