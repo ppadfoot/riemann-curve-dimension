@@ -8,10 +8,10 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 ## The complex Riemann curve
 
-The complex Riemann curve is defined for $t\in\mathbb{R}$ by the uniformly convergent series
+For real $t$, the complex Riemann curve is defined by the uniformly convergent series
 
 $$
-R(t)=\sum_{n=1}^{\infty}\frac{\exp(2\pi \mathrm{i}\,n^2t)}{n^2}.
+R(t)=\sum_{n=1}^{\infty}\frac{\exp(2\pi \mathrm{i} n^2t)}{n^2}.
 $$
 
 Its imaginary part gives Riemann’s classical sine series after a change of time.
@@ -22,18 +22,18 @@ On every interval of positive length, the **planar image** and the **space graph
 
 ### Theorem A · Time sets of positive length
 
-Let $E\subset\mathbb{R}$ be a bounded Borel set of positive Lebesgue measure. Put $f=R+g$, where $g\colon\mathbb{R}\to\mathbb{C}$ is any Lipschitz function. Let $v\colon\mathbb{C}\to\mathbb{R}$ be a nonzero real linear functional.
+Let $E$ be a bounded Borel subset of the real line with positive Lebesgue measure. Put $f=R+g$, where $g$ is any complex-valued Lipschitz function on the real line. Let $v$ be a nonzero real linear functional on the complex plane.
 
-The planar image $f(E)$ records the points visited by the curve. The space graph $\operatorname{Gr}_E f$ records each time $t\in E$ together with the point $f(t)$. Their Hausdorff dimensions satisfy
-
-$$
-\dim_{\mathrm H} f(E)=\dim_{\mathrm H}\operatorname{Gr}_E f=\frac{4}{3}.
-$$
-
-For every such projection $v$, the graph of the scalar function $v\circ f$ has smaller Hausdorff dimension.
+The planar image $f(E)$ records the points visited by the curve. The space graph $\mathrm{Gr}_E(f)$ records each time $t\in E$ together with the point $f(t)$. Their Hausdorff dimensions satisfy
 
 $$
-\dim_{\mathrm H}\operatorname{Gr}_E(v\circ f)=\frac{5}{4}.
+\dim_{\mathrm H} f(E)=\dim_{\mathrm H}\mathrm{Gr}_E(f)=\frac{4}{3}.
+$$
+
+Projecting the curve onto a line gives a scalar function $v\circ f$ whose graph has smaller Hausdorff dimension.
+
+$$
+\dim_{\mathrm H}\mathrm{Gr}_E(v\circ f)=\frac{5}{4}.
 $$
 
 In all three cases the packing, lower box and upper box dimensions agree with the Hausdorff dimension. Each map sends normalized Lebesgue measure on $E$ to an exact-dimensional measure of the indicated dimension. The Hausdorff measure of each set at its critical dimension is zero.
@@ -43,10 +43,10 @@ In all three cases the packing, lower box and upper box dimensions agree with th
 There is a compact set of times $E\subset[0,1]$ with $\dim_{\mathrm H}E=1/3$ on which the space graph and the graph of the imaginary part have the same dimension as the time set.
 
 $$
-\dim_{\mathrm H}\operatorname{Gr}_E R=\dim_{\mathrm H}\operatorname{Gr}_E(\operatorname{Im}R)=\frac{1}{3}.
+\dim_{\mathrm H}\mathrm{Gr}_E(R)=\dim_{\mathrm H}\mathrm{Gr}_E(\mathrm{Im} R)=\frac{1}{3}.
 $$
 
-For the planar image, the theorem gives an upper bound
+For the planar image, the theorem gives an upper bound.
 
 $$
 \dim_{\mathrm H} R(E)\leq\frac{1}{3}.
