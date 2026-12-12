@@ -8,40 +8,56 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 ## The complex Riemann curve
 
-The planar curve and its graph in three dimensions both have **Hausdorff dimension 4/3** on every interval of positive length. The graph of any nonzero real linear projection has **dimension 5/4**.
+The complex Riemann curve is defined for $t\in\mathbb{R}$ by the uniformly convergent series
 
-The curve is defined by the uniformly convergent series
-
-<p align="center">
-  <i>R</i>(<i>t</i>) = ∑<sub><i>n</i> ≥ 1</sub> exp(2π<i>i</i> <i>n</i>²<i>t</i>) / <i>n</i>².
-</p>
+$$
+R(t)=\sum_{n=1}^{\infty}\frac{\exp(2\pi \mathrm{i}\,n^2t)}{n^2}.
+$$
 
 Its imaginary part gives Riemann’s classical sine series after a change of time.
+
+On every interval of positive length, the **planar image** and the **space graph** both have Hausdorff dimension $4/3$. The graph of every nonzero real linear projection has Hausdorff dimension $5/4$.
 
 ## Main results
 
 ### Theorem A · Time sets of positive length
 
-Let *E* be a bounded Borel set of positive Lebesgue measure. Write *f* = *R* + *g*, where *g* is any complex-valued Lipschitz function. Let *v* be any nonzero real linear functional on the plane.
+Let $E\subset\mathbb{R}$ be a bounded Borel set of positive Lebesgue measure. Put $f=R+g$, where $g\colon\mathbb{R}\to\mathbb{C}$ is any Lipschitz function. Let $v\colon\mathbb{C}\to\mathbb{R}$ be a nonzero real linear functional.
 
-| Set traced as *t* ranges over *E* | Hausdorff dimension |
-| --- | :---: |
-| Planar image · *f*(*t*) | **4/3** |
-| Space graph · (*t*, *f*(*t*)) | **4/3** |
-| Scalar graph · (*t*, *v*(*f*(*t*))) | **5/4** |
+The planar image $f(E)$ records the points visited by the curve. The space graph $\operatorname{Gr}_E f$ records each time $t\in E$ together with the point $f(t)$. Their Hausdorff dimensions satisfy
 
-The packing, lower box and upper box dimensions agree with the values in the table. Each map sends normalized Lebesgue measure on *E* to an exact-dimensional measure of the indicated dimension. In every case the Hausdorff measure at that dimension is zero.
+$$
+\dim_{\mathrm H} f(E)=\dim_{\mathrm H}\operatorname{Gr}_E f=\frac{4}{3}.
+$$
+
+For every such projection $v$, the graph of the scalar function $v\circ f$ has smaller Hausdorff dimension.
+
+$$
+\dim_{\mathrm H}\operatorname{Gr}_E(v\circ f)=\frac{5}{4}.
+$$
+
+In all three cases the packing, lower box and upper box dimensions agree with the Hausdorff dimension. Each map sends normalized Lebesgue measure on $E$ to an exact-dimensional measure of the indicated dimension. The Hausdorff measure of each set at its critical dimension is zero.
 
 ### Theorem B · A compact exceptional set
 
-For one compact time set *E* of Hausdorff dimension **1/3**, both the space graph of *R* and the graph of its imaginary part have dimension **1/3**. The planar image has dimension **at most 1/3**.
+There is a compact set of times $E\subset[0,1]$ with $\dim_{\mathrm H}E=1/3$ on which the space graph and the graph of the imaginary part have the same dimension as the time set.
 
-For this same set, all three formulas in [Conjecture 6.2(i) of Lai, Lau and Zhang](https://arxiv.org/html/2603.05986v2#S6) predict **4/9** when *a* = *b* = 2. Thus the formulas fail in the stated generality for arbitrary Borel sets.
+$$
+\dim_{\mathrm H}\operatorname{Gr}_E R=\dim_{\mathrm H}\operatorname{Gr}_E(\operatorname{Im}R)=\frac{1}{3}.
+$$
+
+For the planar image, the theorem gives an upper bound
+
+$$
+\dim_{\mathrm H} R(E)\leq\frac{1}{3}.
+$$
+
+For this same set, all three formulas in [Conjecture 6.2(i) of Lai, Lau and Zhang](https://arxiv.org/html/2603.05986v2#S6) predict $4/9$ when $a=b=2$. Since $1/3 < 4/9$, this single compact set contradicts all three predictions.
 
 ## How the proof works
 
-1. **Rescale using continued fractions.** A cylinder with denominator *q* has length comparable to *q*<sup>−2</sup>. Jacobi’s transformation laws give an exact rescaling of the curve by *q*<sup>−3/2</sup>. The exponents suggest dimension 4/3. To prove the lower bound one must still control overlaps.
-2. **Measure the information in one digit.** A 45° rotation excludes a one-dimensional range for the conditional covariance in the plane. An estimate for Gaussian observations then shows that, given the past and the finite state, the planar value determines the next digit almost surely. A scalar projection reveals three quarters of its conditional entropy.
+1. **Rescale using continued fractions.** A cylinder with denominator $q$ has length comparable to $q^{-2}$. Jacobi’s transformation laws give an exact rescaling of the curve by $q^{-3/2}$. The ratio of the two exponents suggests dimension $4/3$. To prove the lower bound one must still control overlaps.
+2. **Measure the information in one digit.** A rotation by $\pi/4$ rules out rank one for the conditional covariance in the plane. An estimate for Gaussian observations then shows that, given the past and the finite state, the planar value determines the next digit almost surely. A scalar projection reveals three quarters of its conditional entropy.
 3. **Count the cylinders that can meet a ball.** A probability distribution on digit strings for each ball transfers the entropy calculation to the original curve. For the scalar graph the horizontal coordinate also restricts the initial digits.
 
 ## Reading guide
