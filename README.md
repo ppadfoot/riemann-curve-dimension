@@ -19,7 +19,7 @@ Write $S(t)$ for the imaginary part of $R(t)$. After a change of time, $S$ is Ri
 
 For a set of times $E$, the **planar image** $R(E)$ consists of the points visited by the curve. The **space graph** also records the time of each visit. We write $G_E(f)$ for the graph of $f$ over $E$ and $\dim_H$ for Hausdorff dimension.
 
-On every interval of positive length, the planar image and the space graph both have Hausdorff dimension $4/3$. The graph of every nonzero real linear projection has Hausdorff dimension $5/4$.
+On every interval of positive length, the Hausdorff dimension is $4/3$ for both the planar image and the space graph. The graph of any nonzero real linear projection has dimension $5/4$.
 
 ## Theorem A. Dimensions on sets of positive length
 
