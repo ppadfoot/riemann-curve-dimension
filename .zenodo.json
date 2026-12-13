@@ -1,0 +1,50 @@
+{
+  "title": "Hausdorff dimensions of the complex Riemann curve and its graphs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Iuzhakov, Timofei"
+    }
+  ],
+  "version": "1.1.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "description": "<p><strong>GitHub repository, LaTeX source and checks</strong> · <a href=\"https://github.com/ppadfoot/riemann-curve-dimension\">github.com/ppadfoot/riemann-curve-dimension</a></p>\n<p>We study the complex Riemann curve R(t) = ∑<sub>n ≥ 1</sub> exp(2πi n²t) / n². On every bounded Borel set of positive Lebesgue measure, the planar image and the space graph have Hausdorff dimension 4/3. The graph of every nonzero real linear projection has Hausdorff dimension 5/4. The formulas persist under additive Lipschitz perturbations. The packing and box dimensions agree with the Hausdorff dimensions. The pushforwards of normalized length are exact dimensional, and the Hausdorff measure at each critical dimension is zero.</p>\n<p>Jacobi’s transformation laws give exact rescalings indexed by continued fractions. A Gaussian observation estimate relates the conditional covariance of parameter derivatives to the entropy of one digit. Counting cylinders then transfers the stationary estimates to the original curve.</p>\n<p>A compact time set of Hausdorff dimension 1/3 contradicts all three predictions in Conjecture 6.2(i) of Lai, Lau and Zhang for a = b = 2. Both graphs in the conjecture have dimension 1/3 on this set, and the planar image has dimension at most 1/3.</p>\n<p>Version 1.1.0 includes the preprint and its LaTeX source. The repository contains two optional Python checks of selected identities. The manuscript describes the use of OpenAI’s GPT models in developing the arguments and preparing the text.</p>",
+  "keywords": [
+    "Riemann function",
+    "Hausdorff dimension",
+    "fractal geometry",
+    "graph dimension",
+    "Jacobi theta functions",
+    "continued fractions",
+    "conditional entropy",
+    "exact-dimensional measures"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ppadfoot/riemann-curve-dimension",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24395193",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24990650",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25134079",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
+}
