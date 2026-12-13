@@ -10,3 +10,7 @@ import RiemannCurve.Grid
 import RiemannCurve.Covers
 import RiemannCurve.Upper
 import RiemannCurve.Reduction
+import RiemannCurve.Theta
+import RiemannCurve.ThetaPrimitive
+import RiemannCurve.WeightedPrimitive
+import RiemannCurve.LemmaTheta
