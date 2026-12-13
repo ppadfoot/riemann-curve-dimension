@@ -55,3 +55,7 @@ run_cmd do
 #print axioms RiemannCurve.measurePreserving_Smap
 #print axioms RiemannCurve.ergodic_Smap
 #print axioms RiemannCurve.birkhoff_ergodic
+#print axioms RiemannCurve.condExp_comp_mp
+#print axioms RiemannCurve.cvar_zero_transfer
+#print axioms RiemannCurve.G_rel
+#print axioms RiemannCurve.rank_dichotomy_one

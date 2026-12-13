@@ -38,3 +38,6 @@ import RiemannCurve.Tangent
 import RiemannCurve.Dynamics
 import RiemannCurve.Ergodic
 import RiemannCurve.Birkhoff
+import RiemannCurve.CondTools
+import RiemannCurve.Observe
+import RiemannCurve.Rank
