@@ -11,7 +11,7 @@ The status is stated exactly below.
 * **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle;
 * **§8 in full** (`RiemannCurve.criticalInput : CriticalInput`): the critical Hausdorff measures `μH^{4/3}` of the image and the space graph and `μH^{5/4}` of every scalar graph vanish. Hence Theorem A follows from the lower input alone: `RiemannCurve.theoremA_of_lower : LowerInput → TheoremA`.
 
-The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), **Lemma 3.1** (the natural extension preserves the stationary measure and is ergodic: `measurePreserving_Smap`, `ergodic_Smap`), **Lemma 3.2** (`lemma_nonconstant`), **Lemma 3.3** (`lemma_tangent`) Birkhoff's pointwise ergodic theorem (`birkhoff_ergodic`, not in Mathlib) and the rank dichotomy of Proposition 3.4 for a real observation (`rank_dichotomy_one`) are proved; the planar rank dichotomy, the noise estimate, the entropy theorem and the transfer are not yet formalized.
+The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), **Lemma 3.1** (the natural extension preserves the stationary measure and is ergodic: `measurePreserving_Smap`, `ergodic_Smap`), **Lemma 3.2** (`lemma_nonconstant`), **Lemma 3.3** (`lemma_tangent`) Birkhoff's pointwise ergodic theorem (`birkhoff_ergodic`, not in Mathlib) and the rank dichotomy of Proposition 3.4, for a real observation (`rank_dichotomy_one`) and for the planar observation (`rank_dichotomy_two`, rank one is excluded by the rotation through π/4), are proved; the consequences of rank zero, the noise estimate, the entropy theorem and the transfer are not yet formalized.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -22,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 1615 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 1738 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -70,6 +70,7 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `CondTools.lean` | Conditional expectations: transport under measure preserving maps, null modifications of the σ-algebra, conditional variance, law of total variance, kernel transfer (`cvar_zero_transfer`) |
 | `Observe.lean` | The observation `V = P f_s(x)` and its parameter derivative `G` on the natural extension; identity (2.6) and its `y`-derivative `G = A + λ·G∘S` (`G_rel`, `obsG_rel`) |
 | `Rank.lean` | σ-algebras `σ(s,V)` and `σ(s,V,a) ∨ S⁻¹σ(s,V)` (equal to `S⁻¹σ(s,V)` mod null sets), invariant sets, **rank dichotomy** for `d = 1` (`rank_dichotomy_one`) |
+| `Rank2.lean` | **Planar rank dichotomy**: `C ⪰ E[λ² C∘S | s,V]` via rational test vectors, kernel transfer for measurable kernel vectors, invariance of `{C = 0}` and `{det C = 0}`, the kernel projector in the rank-one case, the rotation `τ` with `C∘τ = R C Rᵀ` (`rank_dichotomy_two`) |
 | `Birkhoff.lean` | **Birkhoff's pointwise ergodic theorem** for ergodic maps of probability spaces, via Garsia's maximal ergodic lemma (`maximal_lemma`, `birkhoff_ergodic`) |
 | `Tangent.lean` | **Lemma 3.3**: the cancellation `D_{l-1} - c D_0 = -∫ ∂_t c D_0`, a chart around each coincidence on which the parameter is a function of `z` with zero derivative (Sard), a countable cover, and Fubini |
 

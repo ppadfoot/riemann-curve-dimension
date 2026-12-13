@@ -59,3 +59,4 @@ run_cmd do
 #print axioms RiemannCurve.cvar_zero_transfer
 #print axioms RiemannCurve.G_rel
 #print axioms RiemannCurve.rank_dichotomy_one
+#print axioms RiemannCurve.rank_dichotomy_two

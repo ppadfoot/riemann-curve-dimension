@@ -41,3 +41,4 @@ import RiemannCurve.Birkhoff
 import RiemannCurve.CondTools
 import RiemannCurve.Observe
 import RiemannCurve.Rank
+import RiemannCurve.Rank2

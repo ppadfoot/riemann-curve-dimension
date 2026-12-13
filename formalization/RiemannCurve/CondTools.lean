@@ -267,5 +267,100 @@ theorem cvar_comp_mp [IsFiniteMeasure μ] {T : α → α} (hT : MeasurePreservin
   exact (condExp_congr_ae h2).trans
     (condExp_comp_mp hT hm (hX.sub (hX.condExp hm)).pow2.integrable)
 
+/-- Conditional covariance. -/
+def ccov (μ : Measure α) (m : MeasurableSpace α) (Y Z : α → ℝ) : α → ℝ :=
+  μ[(Y - μ[Y|m]) * (Z - μ[Z|m])|m]
+
+theorem cvar_eq_ccov (X : α → ℝ) : cvar μ m X = ccov μ m X X := by
+  unfold cvar ccov; rw [sq]
+
+theorem ccov_comm (Y Z : α → ℝ) : ccov μ m Y Z = ccov μ m Z Y := by
+  unfold ccov; rw [mul_comm]
+
+theorem stronglyMeasurable_ccov (Y Z : α → ℝ) : StronglyMeasurable[m] (ccov μ m Y Z) :=
+  stronglyMeasurable_condExp
+
+theorem AB.ccov (hm : m ≤ m0) {Y Z : α → ℝ} (hY : AB μ Y) (hZ : AB μ Z) :
+    AB μ (ccov μ m Y Z) := ((hY.sub (hY.condExp hm)).mul (hZ.sub (hZ.condExp hm))).condExp hm
+
+theorem ccov_ae_sigma [IsFiniteMeasure μ] (hm' : m' ≤ m) (hm : m ≤ m0) (hle : m ≤ aeSigma m' μ)
+    (Y Z : α → ℝ) : ccov μ m Y Z =ᵐ[μ] ccov μ m' Y Z := by
+  have h2 : (Y - μ[Y|m]) * (Z - μ[Z|m]) =ᵐ[μ] (Y - μ[Y|m']) * (Z - μ[Z|m']) := by
+    filter_upwards [condExp_ae_sigma hm' hm hle Y, condExp_ae_sigma hm' hm hle Z] with x hx hx'
+    simp only [Pi.sub_apply, Pi.mul_apply, hx, hx']
+  exact (condExp_congr_ae h2).trans (condExp_ae_sigma hm' hm hle _)
+
+theorem ccov_comp_mp [IsFiniteMeasure μ] {T : α → α} (hT : MeasurePreserving T μ μ)
+    (hm : m ≤ m0) {Y Z : α → ℝ} (hY : AB μ Y) (hZ : AB μ Z) :
+    ccov μ (m.comap T) (Y ∘ T) (Z ∘ T) =ᵐ[μ] ccov μ m Y Z ∘ T := by
+  have h2 : (Y ∘ T - μ[Y ∘ T|m.comap T]) * (Z ∘ T - μ[Z ∘ T|m.comap T]) =ᵐ[μ]
+      ((Y - μ[Y|m]) * (Z - μ[Z|m])) ∘ T := by
+    filter_upwards [condExp_comp_mp hT hm hY.integrable, condExp_comp_mp hT hm hZ.integrable]
+      with x hx hx'
+    simp only [Pi.sub_apply, Pi.mul_apply, Function.comp_apply, hx, hx']
+  exact (condExp_congr_ae h2).trans (condExp_comp_mp hT hm
+    ((hY.sub (hY.condExp hm)).mul (hZ.sub (hZ.condExp hm))).integrable)
+
+/-- Bilinearity of the conditional covariance with constant coefficients. -/
+theorem ccov_bilin [IsFiniteMeasure μ] (hm : m ≤ m0) {Y1 Y2 : α → ℝ} (h1 : AB μ Y1)
+    (h2 : AB μ Y2) (a1 a2 b1 b2 : ℝ) :
+    ccov μ m (fun x => a1 * Y1 x + a2 * Y2 x) (fun x => b1 * Y1 x + b2 * Y2 x) =ᵐ[μ]
+      fun x => a1 * b1 * ccov μ m Y1 Y1 x + a1 * b2 * ccov μ m Y1 Y2 x +
+        a2 * b1 * ccov μ m Y2 Y1 x + a2 * b2 * ccov μ m Y2 Y2 x := by
+  set d1 := Y1 - μ[Y1|m]
+  set d2 := Y2 - μ[Y2|m]
+  have hd1 : AB μ d1 := h1.sub (h1.condExp hm)
+  have hd2 : AB μ d2 := h2.sub (h2.condExp hm)
+  have hlin : ∀ c1 c2 : ℝ, μ[fun x => c1 * Y1 x + c2 * Y2 x|m] =ᵐ[μ]
+      fun x => c1 * μ[Y1|m] x + c2 * μ[Y2|m] x := by
+    intro c1 c2
+    have e : (fun x => c1 * Y1 x + c2 * Y2 x) = c1 • Y1 + c2 • Y2 := by
+      funext x; simp [smul_eq_mul]
+    rw [e]
+    filter_upwards [condExp_add (h1.integrable.smul c1) (h2.integrable.smul c2) m,
+      condExp_smul (m := m) (μ := μ) c1 Y1, condExp_smul (m := m) (μ := μ) c2 Y2] with x hx hx1 hx2
+    rw [hx, Pi.add_apply, hx1, hx2]; simp [smul_eq_mul]
+  have hprod : (fun x => a1 * Y1 x + a2 * Y2 x) - μ[fun x => a1 * Y1 x + a2 * Y2 x|m] =ᵐ[μ]
+      fun x => a1 * d1 x + a2 * d2 x := by
+    filter_upwards [hlin a1 a2] with x hx
+    simp only [Pi.sub_apply, hx, d1, d2]; ring
+  have hprod' : (fun x => b1 * Y1 x + b2 * Y2 x) - μ[fun x => b1 * Y1 x + b2 * Y2 x|m] =ᵐ[μ]
+      fun x => b1 * d1 x + b2 * d2 x := by
+    filter_upwards [hlin b1 b2] with x hx
+    simp only [Pi.sub_apply, hx, d1, d2]; ring
+  have hexp : ((fun x => a1 * Y1 x + a2 * Y2 x) - μ[fun x => a1 * Y1 x + a2 * Y2 x|m]) *
+      ((fun x => b1 * Y1 x + b2 * Y2 x) - μ[fun x => b1 * Y1 x + b2 * Y2 x|m]) =ᵐ[μ]
+      (a1 * b1) • (d1 * d1) + (a1 * b2) • (d1 * d2) + (a2 * b1) • (d2 * d1) +
+        (a2 * b2) • (d2 * d2) := by
+    filter_upwards [hprod, hprod'] with x hx hx'
+    simp only [Pi.mul_apply, hx, hx', Pi.add_apply, Pi.smul_apply, smul_eq_mul]; ring
+  have i11 := (hd1.mul hd1).integrable
+  have i12 := (hd1.mul hd2).integrable
+  have i21 := (hd2.mul hd1).integrable
+  have i22 := (hd2.mul hd2).integrable
+  refine (condExp_congr_ae hexp).trans ?_
+  filter_upwards [condExp_add (((i11.smul (a1 * b1)).add (i12.smul (a1 * b2))).add
+      (i21.smul (a2 * b1))) (i22.smul (a2 * b2)) m,
+    condExp_add ((i11.smul (a1 * b1)).add (i12.smul (a1 * b2))) (i21.smul (a2 * b1)) m,
+    condExp_add (i11.smul (a1 * b1)) (i12.smul (a1 * b2)) m,
+    condExp_smul (m := m) (μ := μ) (a1 * b1) (d1 * d1),
+    condExp_smul (m := m) (μ := μ) (a1 * b2) (d1 * d2),
+    condExp_smul (m := m) (μ := μ) (a2 * b1) (d2 * d1),
+    condExp_smul (m := m) (μ := μ) (a2 * b2) (d2 * d2)] with x e1 e2 e3 e4 e5 e6 e7
+  rw [e1, Pi.add_apply, e2, Pi.add_apply, e3, Pi.add_apply, e4, e5, e6, e7]
+  simp only [Pi.smul_apply, smul_eq_mul, ccov, d1, d2]
+
+theorem condExp_lin3 [IsFiniteMeasure μ] {f g h : α → ℝ} (hf : Integrable f μ)
+    (hg : Integrable g μ) (hh : Integrable h μ) (a b c : ℝ) :
+    μ[fun x => a * f x + b * g x + c * h x|m] =ᵐ[μ]
+      fun x => a * μ[f|m] x + b * μ[g|m] x + c * μ[h|m] x := by
+  have e : (fun x => a * f x + b * g x + c * h x) = a • f + b • g + c • h := by
+    funext x; simp [smul_eq_mul]
+  rw [e]
+  filter_upwards [condExp_add ((hf.smul a).add (hg.smul b)) (hh.smul c) m,
+    condExp_add (hf.smul a) (hg.smul b) m, condExp_smul (m := m) (μ := μ) a f,
+    condExp_smul (m := m) (μ := μ) b g, condExp_smul (m := m) (μ := μ) c h] with x e1 e2 e3 e4 e5
+  rw [e1, Pi.add_apply, e2, Pi.add_apply, e3, e4, e5]; simp [smul_eq_mul]
+
 end CondTools
 end RiemannCurve
