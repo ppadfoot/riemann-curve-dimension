@@ -19,3 +19,7 @@ import RiemannCurve.Words
 import RiemannCurve.Cusp
 import RiemannCurve.CuspBound
 import RiemannCurve.LemmaOdd
+import RiemannCurve.Digits
+import RiemannCurve.ExceptionalUpper
+import RiemannCurve.ExceptionalLower
+import RiemannCurve.TheoremB

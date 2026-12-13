@@ -65,7 +65,7 @@ theorem Eset_cover (j : ℕ) : Eset ⊆ ⋃ p ∈ Pref j, Ipiece j p := by
 /-- The graph pieces. -/
 def Gpiece (j p : ℕ) : Set (ℝ × ℂ) := (fun x => (x, curve x)) '' Ipiece j p
 
-theorem graph_cover (j : ℕ) : spaceGraph curve Eset ⊆ ⋃ p ∈ Pref j, Gpiece j p := by
+theorem Eset_graph_cover (j : ℕ) : spaceGraph curve Eset ⊆ ⋃ p ∈ Pref j, Gpiece j p := by
   rintro _ ⟨x, hx, rfl⟩
   obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.mp (Eset_cover j hx)
   exact mem_iUnion₂.mpr ⟨p, hp, x, hxp, rfl⟩
@@ -140,7 +140,7 @@ theorem dimH_graph_le : dimH (spaceGraph curve Eset) ≤ ENNReal.ofReal (1 / 3) 
       (fun j (p : Pref j) => Gpiece j p)
       (Eventually.of_forall (fun j p => ediam_Gpiece hC0 hC p.2))
       (Eventually.of_forall (fun j x hx => by
-        obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.mp (graph_cover j hx)
+        obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.mp (Eset_graph_cover j hx)
         exact mem_iUnion.mpr ⟨⟨p, hp⟩, hxp⟩))
     -- the sums tend to zero
     set a : ℕ → ℝ := fun j => (3 : ℝ) ^ kk j * ((2 * C + 1) / ((3 : ℝ) ^ kk j) ^ 3) ^ (d : ℝ) with ha

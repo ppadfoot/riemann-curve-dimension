@@ -8,10 +8,9 @@ The status is stated exactly below.
 
 * the upper half of Theorem A, and the deduction of Theorem A from two explicitly stated analytic inputs;
 * §2 of the paper: the theta functions and their inversion laws, the primitives and weighted primitives, Lemma 2.1, the cylinder identity (2.4), and the cusp estimate (8.1);
-* Lemma 9.1, the key analytic step behind Theorem B.
+* **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle.
 
 The two analytic inputs of Theorem A are the lower small-ball estimates (§§3–6) and the vanishing of the critical Hausdorff measures (§8); they are not formalized yet.
-Theorem B is stated, and its analytic input (Lemma 9.1) is proved; the construction of the exceptional set is not formalized yet.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -22,7 +21,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 620 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 817 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -51,6 +50,10 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `Words.lean` | Every reduced `p/q` is `b_u(0)` for words of either parity, and the parity labelling: from index 3 the index reached along a word for odd `p/q` is 4 |
 | `Cusp.lean`, `CuspBound.lean` | Uniform and Lipschitz bounds in the parameter, and the **cusp estimate** `|F_{4,y}(t)| ≤ C t^{3/2}` (8.1) |
 | `LemmaOdd.lean` | Identity (2.1) `F₃(x) = x + (2/πi)(R(x/2) - R(0))` and **Lemma 9.1** |
+| `Digits.lean` | The digit construction of §9: blocks `k₀ = 4`, `k_{j+1} = k_j²`, the parity digit and the forced zeros |
+| `ExceptionalUpper.lean` | The compact set `E` and `dim_H G_E(R) ≤ 1/3` from Lemma 9.1 |
+| `ExceptionalLower.lean` | The natural measure on `E`, its ball estimates, the density of free digits, and `dim_H E ≥ 1/3` |
+| `TheoremB.lean` | **Theorem B** |
 
 ### Proved unconditionally (`RiemannCurve.upper_bounds`)
 
@@ -79,7 +82,6 @@ From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 
 * The lower small-ball bounds (§§3–6).
 * The critical measures (§8).
-* The construction of the exceptional set in Theorem B (§9), beyond Lemma 9.1.
 
 ## Provenance of `Framework.lean`
 

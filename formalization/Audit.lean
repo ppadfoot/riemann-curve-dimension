@@ -42,3 +42,4 @@ run_cmd do
 #print axioms RiemannCurve.cylinder_norm
 #print axioms RiemannCurve.cusp
 #print axioms RiemannCurve.lemma_odd
+#print axioms RiemannCurve.theoremB
