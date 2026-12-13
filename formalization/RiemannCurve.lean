@@ -62,3 +62,8 @@ import RiemannCurve.Noise5
 import RiemannCurve.Noise6
 import RiemannCurve.Noise7
 import RiemannCurve.Noise8
+import RiemannCurve.Noise9
+import RiemannCurve.Noise10
+import RiemannCurve.Noise11
+import RiemannCurve.Noise12
+import RiemannCurve.Noise13

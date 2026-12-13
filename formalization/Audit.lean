@@ -97,3 +97,8 @@ run_cmd do
 #print axioms RiemannCurve.nuR_posterior_orth
 #print axioms RiemannCurve.exists_smooth_approx
 #print axioms RiemannCurve.tendsto_nuR_sq
+#print axioms RiemannCurve.exists_smooth_sigV
+#print axioms RiemannCurve.orth_GμMZG
+#print axioms RiemannCurve.T0_bound
+#print axioms RiemannCurve.tendsto_T0
+#print axioms RiemannCurve.fis_tendsto_zero
