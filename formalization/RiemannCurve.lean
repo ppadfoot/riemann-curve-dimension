@@ -50,3 +50,4 @@ import RiemannCurve.Fisher
 import RiemannCurve.MixOps
 import RiemannCurve.Info1
 import RiemannCurve.Info2
+import RiemannCurve.Info3

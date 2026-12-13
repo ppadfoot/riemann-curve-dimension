@@ -73,3 +73,8 @@ run_cmd do
 #print axioms RiemannCurve.ent_bounds
 #print axioms RiemannCurve.integral_mS_disint
 #print axioms RiemannCurve.integral_rho_Phi
+#print axioms RiemannCurve.ccost_eq
+#print axioms RiemannCurve.integral_ccost
+#print axioms RiemannCurve.Bbar_le_chi
+#print axioms RiemannCurve.Bbar_le_EL
+#print axioms RiemannCurve.chi_eq
