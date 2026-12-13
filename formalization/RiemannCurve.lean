@@ -36,3 +36,4 @@ import RiemannCurve.FiniteOrder
 import RiemannCurve.FiniteOrder2
 import RiemannCurve.Tangent
 import RiemannCurve.Dynamics
+import RiemannCurve.Ergodic

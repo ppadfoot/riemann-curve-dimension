@@ -53,3 +53,4 @@ run_cmd do
 #print axioms RiemannCurve.finite_order
 #print axioms RiemannCurve.lemma_tangent
 #print axioms RiemannCurve.measurePreserving_Smap
+#print axioms RiemannCurve.ergodic_Smap
