@@ -4,9 +4,13 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Preprint v1.1.0 · 12 December 2026
 
-[Zenodo preprint (DOI 10.5281/zenodo.25130248)](https://doi.org/10.5281/zenodo.25130248) · [Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://zenodo.org/records/25130248/files/iuzhakov-riemann-curve-dimension.pdf?download=1) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff)
+[Article and abstract](https://ppadfoot.github.io/riemann-curve-dimension/) · [Zenodo preprint (DOI 10.5281/zenodo.25130248)](https://doi.org/10.5281/zenodo.25130248) · [Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://zenodo.org/records/25130248/files/iuzhakov-riemann-curve-dimension.pdf?download=1) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
 
 ## The complex Riemann curve
+
+### What is the Hausdorff dimension of Riemann’s non-differentiable function?
+
+The planar image of the complex series has dimension $4/3$. The graph of the classical real sine series has dimension $5/4$. The formulas concern different sets. The time coordinate distinguishes the space graph from the planar image, and a real projection keeps only one of the two spatial coordinates.
 
 The complex Riemann curve is defined by the uniformly convergent series
 
@@ -31,6 +35,10 @@ $$
 $$
 
 In each case the packing and both box dimensions agree with the Hausdorff dimension. Each map sends normalized Lebesgue measure on $E$ to an exact-dimensional measure of the indicated dimension. Each set has zero Hausdorff measure at its critical dimension. [Theorem A, p. 1](iuzhakov-riemann-curve-dimension.pdf#page=1)
+
+### How does this relate to earlier bounds?
+
+[Eceizabarrena](https://doi.org/10.1090/tran/8489) proved the upper bound $4/3$ for the complex trajectory arising in vortex filament dynamics. Theorem A gives the matching lower bound and handles the linear term in that trajectory. For the real and imaginary parts, earlier work of Chamizo and Córdoba and of Chamizo and Ubis established the box dimension $5/4$. Here the Hausdorff lower bound holds for every nonzero real projection. [Earlier work, §1](iuzhakov-riemann-curve-dimension.pdf#page=2)
 
 ## Theorem B. A compact exceptional set
 
@@ -65,9 +73,9 @@ Page numbers refer to the [17-page PDF](iuzhakov-riemann-curve-dimension.pdf). T
 
 ## Companion papers
 
-- [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://github.com/ppadfoot/weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24395193)
-- [Hausdorff dimension of Takagi graphs for real bases](https://github.com/ppadfoot/takagi-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24990650)
-- [Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases](https://github.com/ppadfoot/complex-weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.25134079)
+- [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://ppadfoot.github.io/weierstrass-real-bases/) · [GitHub](https://github.com/ppadfoot/weierstrass-real-bases) · [DOI 10.5281/zenodo.24395193](https://doi.org/10.5281/zenodo.24395193)
+- [Hausdorff dimension of Takagi graphs for real bases](https://ppadfoot.github.io/takagi-real-bases/) · [GitHub](https://github.com/ppadfoot/takagi-real-bases) · [DOI 10.5281/zenodo.24990650](https://doi.org/10.5281/zenodo.24990650)
+- [Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases](https://ppadfoot.github.io/complex-weierstrass-real-bases/) · [GitHub](https://github.com/ppadfoot/complex-weierstrass-real-bases) · [DOI 10.5281/zenodo.25134079](https://doi.org/10.5281/zenodo.25134079)
 
 ## Reproducing the PDF and checking identities
 
