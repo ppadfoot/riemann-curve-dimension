@@ -78,3 +78,7 @@ run_cmd do
 #print axioms RiemannCurve.Bbar_le_chi
 #print axioms RiemannCurve.Bbar_le_EL
 #print axioms RiemannCurve.chi_eq
+#print axioms RiemannCurve.Bbar_tendsto
+#print axioms RiemannCurve.cond_gibbs
+#print axioms RiemannCurve.lintegral_gibbs
+#print axioms RiemannCurve.lintegral_ccost_le

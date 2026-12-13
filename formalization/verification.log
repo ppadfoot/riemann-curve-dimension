@@ -1,8 +1,8 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 (toolchain built from the v4.33.1 source tag; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 built from source)
-Build completed successfully (3244 jobs).
-Theorem declarations in scope: 1696.
-Checked 2127 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
+Build completed successfully (3246 jobs).
+Theorem declarations in scope: 1737.
+Checked 2176 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
 'RiemannCurve.integral_norm_sq_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.curve_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.image_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -50,3 +50,7 @@ Checked 2127 declarations in RiemannCurve. Transitive axioms: [propext, Classica
 'RiemannCurve.Bbar_le_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.Bbar_le_EL' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.chi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.Bbar_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.cond_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.lintegral_gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.lintegral_ccost_le' depends on axioms: [propext, Classical.choice, Quot.sound]
