@@ -69,3 +69,9 @@ import RiemannCurve.Noise12
 import RiemannCurve.Noise13
 import RiemannCurve.Entropy
 import RiemannCurve.Coding
+import RiemannCurve.Transfer1
+import RiemannCurve.Transfer2
+import RiemannCurve.Transfer3
+import RiemannCurve.Transfer4
+import RiemannCurve.Transfer5
+import RiemannCurve.Transfer6

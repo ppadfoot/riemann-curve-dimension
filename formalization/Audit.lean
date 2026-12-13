@@ -108,3 +108,12 @@ run_cmd do
 #print axioms RiemannCurve.ccost_tendsto_quarter
 #print axioms RiemannCurve.exists_coding_le
 #print axioms RiemannCurve.exists_coding_one
+#print axioms RiemannCurve.smallBalls_of_exhaust
+#print axioms RiemannCurve.log_mQ_eq
+#print axioms RiemannCurve.ae_avg_zero
+#print axioms RiemannCurve.tree_sum
+#print axioms RiemannCurve.mass_from_prefix
+#print axioms RiemannCurve.smallBalls_Fc
+#print axioms RiemannCurve.smallBalls_two
+#print axioms RiemannCurve.mass_graph
+#print axioms RiemannCurve.smallBalls_graph
