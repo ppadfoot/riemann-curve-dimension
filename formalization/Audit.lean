@@ -93,3 +93,7 @@ run_cmd do
 #print axioms RiemannCurve.integral_nuR_explicit
 #print axioms RiemannCurve.ibp_y
 #print axioms RiemannCurve.ibp_nuR
+#print axioms RiemannCurve.nuR_condExp_orth
+#print axioms RiemannCurve.nuR_posterior_orth
+#print axioms RiemannCurve.exists_smooth_approx
+#print axioms RiemannCurve.tendsto_nuR_sq
