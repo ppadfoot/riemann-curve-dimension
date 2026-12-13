@@ -11,7 +11,7 @@ The status is stated exactly below.
 * **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle;
 * **§8 in full** (`RiemannCurve.criticalInput : CriticalInput`): the critical Hausdorff measures `μH^{4/3}` of the image and the space graph and `μH^{5/4}` of every scalar graph vanish. Hence Theorem A follows from the lower input alone: `RiemannCurve.theoremA_of_lower : LowerInput → TheoremA`.
 
-The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), **Lemma 3.2** (`lemma_nonconstant`) and **Lemma 3.3** (`lemma_tangent`) are proved; the stationary dynamics, the noise estimate, the entropy theorem and the transfer are not yet formalized.
+The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), **Lemma 3.2** (`lemma_nonconstant`), **Lemma 3.3** (`lemma_tangent`) and the invariance of the stationary measure under the natural extension (`measurePreserving_Smap`, part of Lemma 3.1) are proved; ergodicity, the noise estimate, the entropy theorem and the transfer are not yet formalized.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -22,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 1320 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 1379 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -65,6 +65,7 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `States.lean` | Finite states `(i, O)`, the digit action `P_a`, identity (2.6) and the cylinder identity (2.7) with states |
 | `NonConstant.lean` | **Lemma 3.2**: no nonzero real functional of `F_i` is constant on a subinterval of `[0,1]` |
 | `FiniteOrder.lean`, `FiniteOrder2.lean` | `C¹` approximation by `∑ c_m ∂_y^m w_{y₀}` (Weierstrass) and the finite order of vanishing of `y ↦ L(F_{i,y}(z) - F_{i,y}(x))`; this replaces the analyticity argument of the paper |
+| `Dynamics.lean` | The natural extension `S(k,x,y) = (P_a k, Tx, b_a y)` on `St × ℝ²` and the invariance of `m = unif ⊗ dx dy / (log 2 (1+xy)²)` (Lemma 3.1, first part) |
 | `Tangent.lean` | **Lemma 3.3**: the cancellation `D_{l-1} - c D_0 = -∫ ∂_t c D_0`, a chart around each coincidence on which the parameter is a function of `z` with zero derivative (Sard), a countable cover, and Fubini |
 
 ### Proved unconditionally (`RiemannCurve.upper_bounds`)

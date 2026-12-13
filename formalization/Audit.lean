@@ -52,3 +52,4 @@ run_cmd do
 #print axioms RiemannCurve.lemma_nonconstant
 #print axioms RiemannCurve.finite_order
 #print axioms RiemannCurve.lemma_tangent
+#print axioms RiemannCurve.measurePreserving_Smap
