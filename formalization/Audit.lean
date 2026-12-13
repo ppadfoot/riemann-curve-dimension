@@ -37,3 +37,8 @@ run_cmd do
 #print axioms RiemannCurve.scalar_cover
 #print axioms RiemannCurve.upper_bounds
 #print axioms RiemannCurve.theoremA_of_inputs
+#print axioms RiemannCurve.theta_inv
+#print axioms RiemannCurve.lemma_theta
+#print axioms RiemannCurve.cylinder_norm
+#print axioms RiemannCurve.cusp
+#print axioms RiemannCurve.lemma_odd

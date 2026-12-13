@@ -4,9 +4,14 @@ This folder holds a Lean 4 formalization for the preprint
 *Hausdorff dimensions of the complex Riemann curve and its graphs*.
 The status is stated exactly below.
 
-**Status.** The upper half of Theorem A is fully proved, along with the deduction of Theorem A from two explicitly stated analytic inputs.
-Those inputs are the lower small-ball estimates (§§3–6) and the vanishing of the critical Hausdorff measures (§8), and they are not formalized yet.
-Theorem B is stated but not proved.
+**Status.** The following parts are fully proved:
+
+* the upper half of Theorem A, and the deduction of Theorem A from two explicitly stated analytic inputs;
+* §2 of the paper: the theta functions and their inversion laws, the primitives and weighted primitives, Lemma 2.1, the cylinder identity (2.4), and the cusp estimate (8.1);
+* Lemma 9.1, the key analytic step behind Theorem B.
+
+The two analytic inputs of Theorem A are the lower small-ball estimates (§§3–6) and the vanishing of the critical Hausdorff measures (§8); they are not formalized yet.
+Theorem B is stated, and its analytic input (Lemma 9.1) is proved; the construction of the exceptional set is not formalized yet.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -17,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 222 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 620 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -38,6 +43,14 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `Covers.lean` | Power covers of the image and the space graph of `R+g` with exponent `1/θ`, and of every scalar graph `v∘(R+g)` with exponent `2−θ`, for every Lipschitz `g` and every real functional `v` |
 | `Upper.lean` | `upper_bounds`: unconditional upper bounds (see below), and `packing_of` |
 | `Reduction.lean` | `LowerInput`, `CriticalInput` and `theoremA_of_inputs : LowerInput → CriticalInput → TheoremA` |
+| `Theta.lean` | `θ₂, θ₃, θ₄`, the inversion laws `θᵢ(-1/z) = (-iz)^{1/2} θ_{σ i}(z)`, translations and conjugation (from Mathlib's `jacobiTheta₂` functional equation) |
+| `ThetaPrimitive.lean` | The primitives `Fᵢ`, continuous on the closed upper half-plane, with `Fᵢ' = θᵢ` |
+| `WeightedPrimitive.lean` | The weighted primitives `F_{i,y}` of (2.2), defined by integration by parts with wedge integrals, with derivative `w_y θᵢ` |
+| `LemmaTheta.lean` | **Lemma 2.1**: `F_{i,y}(b_a t) = F_{i,y}(b_a 0) + (a+y)^{-3/2} U_{i,a} F_{τ^aσ i, b_a y}(t)` |
+| `Cylinder.lean` | Iteration along words: the cylinder identity (2.4) in norm, with the continuant matrix entries |
+| `Words.lean` | Every reduced `p/q` is `b_u(0)` for words of either parity, and the parity labelling: from index 3 the index reached along a word for odd `p/q` is 4 |
+| `Cusp.lean`, `CuspBound.lean` | Uniform and Lipschitz bounds in the parameter, and the **cusp estimate** `|F_{4,y}(t)| ≤ C t^{3/2}` (8.1) |
+| `LemmaOdd.lean` | Identity (2.1) `F₃(x) = x + (2/πi)(R(x/2) - R(0))` and **Lemma 9.1** |
 
 ### Proved unconditionally (`RiemannCurve.upper_bounds`)
 
@@ -66,7 +79,7 @@ From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 
 * The lower small-ball bounds (§§3–6).
 * The critical measures (§8).
-* Theorem B (§9).
+* The construction of the exceptional set in Theorem B (§9), beyond Lemma 9.1.
 
 ## Provenance of `Framework.lean`
 

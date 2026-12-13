@@ -1,11 +1,16 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 (toolchain built from the v4.33.1 source tag; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 built from source)
-Build completed successfully (2769 jobs).
-Theorem declarations in scope: 193.
-Checked 222 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
+Build completed successfully (3163 jobs).
+Theorem declarations in scope: 475.
+Checked 620 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
 'RiemannCurve.integral_norm_sq_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.curve_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.image_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.scalar_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.theoremA_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.theta_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.lemma_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.cylinder_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.lemma_odd' depends on axioms: [propext, Classical.choice, Quot.sound]

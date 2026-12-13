@@ -18,3 +18,4 @@ import RiemannCurve.Cylinder
 import RiemannCurve.Words
 import RiemannCurve.Cusp
 import RiemannCurve.CuspBound
+import RiemannCurve.LemmaOdd
