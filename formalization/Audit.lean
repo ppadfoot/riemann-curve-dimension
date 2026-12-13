@@ -67,3 +67,6 @@ run_cmd do
 #print axioms RiemannCurve.deBruijn
 #print axioms RiemannCurve.ent_sub
 #print axioms RiemannCurve.fis_le
+#print axioms RiemannCurve.ent_map_affine
+#print axioms RiemannCurve.nuS_Ia_eq
+#print axioms RiemannCurve.nuS_sum

@@ -47,3 +47,5 @@ import RiemannCurve.Heat
 import RiemannCurve.Mixture
 import RiemannCurve.DeBruijn
 import RiemannCurve.Fisher
+import RiemannCurve.MixOps
+import RiemannCurve.Info1
