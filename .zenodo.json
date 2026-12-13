@@ -48,6 +48,12 @@
       "relation": "references",
       "scheme": "doi",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://ppadfoot.github.io/riemann-curve-dimension/",
+      "relation": "isDescribedBy",
+      "scheme": "url",
+      "resource_type": "other"
     }
   ]
 }
