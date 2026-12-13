@@ -84,3 +84,6 @@ run_cmd do
 #print axioms RiemannCurve.lintegral_ccost_le
 #print axioms RiemannCurve.exists_coding_small
 #print axioms RiemannCurve.ccost_tendsto_zero
+#print axioms RiemannCurve.hasDerivAt_Mn
+#print axioms RiemannCurve.norm_Drn_le
+#print axioms RiemannCurve.Hn_Drn_sq_le

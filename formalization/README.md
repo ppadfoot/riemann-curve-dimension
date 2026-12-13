@@ -22,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 2243 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 2319 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -83,6 +83,8 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `Info4.lean` | Measurability of the conditional Fisher information, derivative of the averaged entropy, and **sharpness**: if `E fis(ν_s, ρ) → 0` then `B̄(r) → d·E L` (`Bbar_tendsto`) |
 | `Gibbs.lean` | The digit posterior `piR` and the **Gibbs inequality**: the coding cost is at most the cost of any measurable sub-probability vector (`cond_gibbs`, `lintegral_gibbs`, `lintegral_ccost_le`) |
 | `Determined.lean` | Gaussian averages at vanishing noise, explicit continuous class probabilities with tail weights, and **vanishing coding cost** when the digit is determined by `(s, V)` (`exists_coding_small`, `ccost_tendsto_zero`) |
+| `Noise1.lean` | Noise estimate, kernel calculus: parameter derivatives of the observation and the density, the joint density `Hn` of `(y, Q_r)`, the posterior mean `Mn` of the noise and their `y`-derivatives (`hasDerivAt_Hn`, `hasDerivAt_Nn`, `hasDerivAt_Mn`) |
+| `Noise2.lean` | Noise estimate, pointwise bounds: posterior moments, Cauchy–Schwarz, the fourth moment of `Mn`, and the bound `‖r ∂_y M‖ ≤ C(1 + E[|Z|² ∣ y, Q])` (`norm_Drn_le`, `Hn_Drn_sq_le`) |
 | `Birkhoff.lean` | **Birkhoff's pointwise ergodic theorem** for ergodic maps of probability spaces, via Garsia's maximal ergodic lemma (`maximal_lemma`, `birkhoff_ergodic`) |
 | `Tangent.lean` | **Lemma 3.3**: the cancellation `D_{l-1} - c D_0 = -∫ ∂_t c D_0`, a chart around each coincidence on which the parameter is a function of `z` with zero derivative (Sard), a countable cover, and Fubini |
 

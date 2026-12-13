@@ -54,3 +54,5 @@ import RiemannCurve.Info3
 import RiemannCurve.Info4
 import RiemannCurve.Gibbs
 import RiemannCurve.Determined
+import RiemannCurve.Noise1
+import RiemannCurve.Noise2
