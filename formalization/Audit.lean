@@ -62,3 +62,7 @@ run_cmd do
 #print axioms RiemannCurve.rank_dichotomy_two
 #print axioms RiemannCurve.x_determined_one
 #print axioms RiemannCurve.x_determined_two
+#print axioms RiemannCurve.integral_gk
+#print axioms RiemannCurve.mixR_eq
+#print axioms RiemannCurve.deBruijn
+#print axioms RiemannCurve.ent_sub
