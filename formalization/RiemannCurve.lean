@@ -32,3 +32,6 @@ import RiemannCurve.RealPrim
 import RiemannCurve.Weights
 import RiemannCurve.States
 import RiemannCurve.NonConstant
+import RiemannCurve.FiniteOrder
+import RiemannCurve.FiniteOrder2
+import RiemannCurve.Tangent

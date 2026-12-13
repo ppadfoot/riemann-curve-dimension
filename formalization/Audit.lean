@@ -50,3 +50,5 @@ run_cmd do
 #print axioms RiemannCurve.hasDerivAt_Dn
 #print axioms RiemannCurve.fS_word
 #print axioms RiemannCurve.lemma_nonconstant
+#print axioms RiemannCurve.finite_order
+#print axioms RiemannCurve.lemma_tangent
