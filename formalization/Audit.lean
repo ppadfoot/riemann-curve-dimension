@@ -70,3 +70,6 @@ run_cmd do
 #print axioms RiemannCurve.ent_map_affine
 #print axioms RiemannCurve.nuS_Ia_eq
 #print axioms RiemannCurve.nuS_sum
+#print axioms RiemannCurve.ent_bounds
+#print axioms RiemannCurve.integral_mS_disint
+#print axioms RiemannCurve.integral_rho_Phi

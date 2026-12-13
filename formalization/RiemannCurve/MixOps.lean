@@ -131,5 +131,152 @@ theorem ent_map_affine {ν : Measure E} {R : ℝ} (hν : Adm ν R) {r l : ℝ} (
   rw [← mul_assoc, mul_comm (l ^ (finrank ℝ E)), hld, one_mul]
   ring
 
+/-- Gaussian second moment. -/
+theorem integral_gk_norm_sq {r : ℝ} (hr : 0 < r) :
+    ∫ w : E, gk r w * ‖w‖ ^ 2 = finrank ℝ E * r ^ 2 := by
+  set b := stdOrthonormalBasis ℝ E
+  have e : (fun w : E => gk r w * ‖w‖ ^ 2) = fun w => ∑ i, gk r w * ⟪w, b i⟫ ^ 2 := by
+    funext w
+    have := b.sum_inner_mul_inner w w
+    rw [real_inner_self_eq_norm_sq] at this
+    rw [← Finset.mul_sum, ← this]; congr 1; congr 1; funext i; rw [sq, real_inner_comm]
+  rw [e, integral_finsetSum _ fun i _ => integrable_gk_inner_sq hr (b i)]
+  simp only [integral_gk_inner_sq hr, b.orthonormal.1 _, one_pow, mul_one, Finset.sum_const,
+    Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+
+theorem integrable_gk_norm_sq {r : ℝ} (hr : 0 < r) : Integrable fun w : E => gk r w * ‖w‖ ^ 2 := by
+  by_contra h
+  have h1 := integral_undef h
+  rw [integral_gk_norm_sq hr] at h1
+  by_cases hd : finrank ℝ E = 0
+  · have : Subsingleton E := Module.finrank_zero_iff.1 hd
+    exact h (by
+      have : (fun w : E => gk r w * ‖w‖ ^ 2) = fun _ => 0 := by
+        funext w; rw [Subsingleton.elim w 0]; simp
+      rw [this]; exact integrable_zero _ _ _)
+  · exact (by positivity : (0 : ℝ) < finrank ℝ E * r ^ 2).ne' h1
+
+/-- Second moment of a mixture. -/
+theorem integral_mix_norm_sq_le {ν : Measure E} {R : ℝ} (hν : Adm ν R) {r : ℝ} (hr : 0 < r) :
+    ∫ z, mix ν r z * ‖z‖ ^ 2 ≤ (2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2) * ν.real univ := by
+  have := hν.fin
+  set F : E × E → ℝ := fun p => gk r (p.1 - p.2) * ‖p.1‖ ^ 2
+  have hFm : AEStronglyMeasurable F (volume.prod ν) := by
+    refine Continuous.aestronglyMeasurable ?_; unfold F gk; fun_prop
+  have hint2 : ∀ c : E, Integrable fun z : E => gk r (z - c) * ‖z‖ ^ 2 := fun c => by
+    have h1 := ((integrable_gk_norm_sq (E := E) hr).const_mul 2).add
+      ((integrable_gk (E := E) hr).mul_const (2 * ‖c‖ ^ 2))
+    refine (h1.comp_sub_right c).mono' (by unfold gk; fun_prop) (Eventually.of_forall fun z => ?_)
+    rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (gk_pos hr.ne' _).le (sq_nonneg _))]
+    have h2 := norm_sq_le_two z c
+    have hg := gk_pos hr.ne' (z - c)
+    simp only [Pi.add_apply]
+    nlinarith
+  have hFz : ∀ c : E, ‖c‖ ≤ R → ∫ z, F (z, c) ≤ 2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2 := by
+    intro c hc
+    simp only [F]
+    have h1 : ∫ z, gk r (z - c) * ‖z‖ ^ 2 ≤ ∫ z, (2 * (gk r (z - c) * ‖z - c‖ ^ 2) +
+        2 * ‖c‖ ^ 2 * gk r (z - c)) := by
+      refine integral_mono (hint2 c) ?_ fun z => ?_
+      · exact (((integrable_gk_norm_sq hr).comp_sub_right c).const_mul 2).add
+          (((integrable_gk hr).comp_sub_right c).const_mul _)
+      · have h2 := norm_sq_le_two z c
+        have hg := gk_pos hr.ne' (z - c)
+        nlinarith
+    rw [integral_add ((((integrable_gk_norm_sq hr).comp_sub_right c).const_mul 2))
+      (((integrable_gk hr).comp_sub_right c).const_mul _), integral_const_mul, integral_const_mul,
+      integral_sub_right_eq_self (fun z => gk r z * ‖z‖ ^ 2) c, integral_gk_sub hr c,
+      integral_gk_norm_sq hr] at h1
+    have : ‖c‖ ^ 2 ≤ R ^ 2 := by have := norm_nonneg c; nlinarith
+    nlinarith
+  have hFi : Integrable F (volume.prod ν) := by
+    rw [integrable_prod_iff' hFm]
+    refine ⟨Eventually.of_forall fun c => hint2 c, ?_⟩
+    have hsm : StronglyMeasurable fun p : E × E => ‖F (p.2, p.1)‖ := by
+      refine Continuous.stronglyMeasurable ?_; unfold F gk; fun_prop
+    refine Integrable.mono' (integrable_const (2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2))
+      hsm.integral_prod_right'.aestronglyMeasurable ?_
+    filter_upwards [hν.supp] with c hc
+    rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun z => norm_nonneg _)]
+    refine le_trans (le_of_eq ?_) (hFz c hc)
+    congr 1; funext z; rw [Real.norm_eq_abs, abs_of_nonneg]
+    exact mul_nonneg (gk_pos hr.ne' _).le (sq_nonneg _)
+  have e : (fun z => mix ν r z * ‖z‖ ^ 2) = fun z => ∫ c, F (z, c) ∂ν := by
+    funext z; simp only [mix, F]; rw [integral_mul_const]
+  rw [e, integral_integral_swap hFi]
+  calc ∫ c, ∫ z, F (z, c) ∂volume ∂ν ≤ ∫ _c, (2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2) ∂ν :=
+        integral_mono_ae (Integrable.integral_prod_right hFi) (integrable_const _)
+          (by filter_upwards [hν.supp] with c hc using hFz c hc)
+    _ = _ := by rw [integral_const, smul_eq_mul, mul_comm]
+
+/-- **Entropy bounds**: `(d/2) log(2πr²) ≤ ent ν r ≤ (d/2) log(2πr²) + 3R²/r² + 2d`
+for probability measures supported in the ball of radius `R`. -/
+theorem ent_bounds {ν : Measure E} [IsProbabilityMeasure ν] {R : ℝ} (hν : Adm ν R) {r : ℝ}
+    (hr : 0 < r) :
+    -log (gc E r) ≤ ent ν r ∧ ent ν r ≤ -log (gc E r) + 3 * R ^ 2 / r ^ 2 + 2 * finrank ℝ E := by
+  have hR := hν.R_nonneg
+  have hu : ν.real univ = 1 := by simp
+  have hm := integral_mix ν hr
+  rw [hu] at hm
+  have hi1 := integrable_mix hν hr
+  have hi2 := integrable_mix_log hν hr
+  unfold ent
+  constructor
+  · -- -log h ≥ -log gc
+    have : ∫ z, mix ν r z * log (mix ν r z) ≤ ∫ z, mix ν r z * log (gc E r) := by
+      refine integral_mono hi2 (hi1.mul_const _) fun z => ?_
+      have := hν.fin; have := NeZero.mk hν.ne
+      have h1 := log_mix_le hν hr z
+      rw [hu, one_mul] at h1
+      exact mul_le_mul_of_nonneg_left h1 (mix_nonneg ν hr z)
+    rw [integral_mul_const, hm, one_mul] at this
+    linarith
+  · have hi3 : Integrable fun z => mix ν r z * ‖z‖ ^ 2 := by
+      by_contra h
+      have := integral_undef h
+      have h2 := integral_mix_norm_sq_le hν hr
+      -- integrability follows from the envelope
+      have hb : 0 < 1 / (4 * r ^ 2) := by positivity
+      exact h (integrable_of_env ((continuous_mix ν hr).mul (by fun_prop)).aestronglyMeasurable hb 1
+        (C := ν.real univ * (gc E r * exp (R ^ 2 / (2 * r ^ 2)))) fun z => by
+          rw [abs_of_nonneg (mul_nonneg (mix_nonneg ν hr z) (sq_nonneg _)), pow_one]
+          have hle := mix_le_env hν hr z
+          have hgc := gc_pos (E := E) hr.ne'
+          have h3 : ‖z‖ ^ 2 ≤ 1 + ‖z‖ ^ 2 := by linarith
+          calc mix ν r z * ‖z‖ ^ 2 ≤ (ν.real univ * (gc E r * exp (R ^ 2 / (2 * r ^ 2))) *
+                exp (-(1 / (4 * r ^ 2)) * ‖z‖ ^ 2)) * (1 + ‖z‖ ^ 2) :=
+                mul_le_mul hle h3 (sq_nonneg _) (by positivity)
+            _ = _ := by ring)
+    have : ∫ z, mix ν r z * (log (gc E r) - (‖z‖ ^ 2 + R ^ 2) / r ^ 2) ≤
+        ∫ z, mix ν r z * log (mix ν r z) := by
+      refine integral_mono ?_ hi2 fun z => ?_
+      · have e : (fun z => mix ν r z * (log (gc E r) - (‖z‖ ^ 2 + R ^ 2) / r ^ 2)) =
+            fun z => (log (gc E r) - R ^ 2 / r ^ 2) * mix ν r z - (1 / r ^ 2) * (mix ν r z * ‖z‖ ^ 2) := by
+          funext z; ring
+        rw [e]; exact (hi1.const_mul _).sub (hi3.const_mul _)
+      · have := hν.fin; have := NeZero.mk hν.ne
+        have h1 := log_mix_ge hν hr z
+        rw [hu, one_mul] at h1
+        exact mul_le_mul_of_nonneg_left h1 (mix_nonneg ν hr z)
+    have e : (fun z => mix ν r z * (log (gc E r) - (‖z‖ ^ 2 + R ^ 2) / r ^ 2)) =
+        fun z => (log (gc E r) - R ^ 2 / r ^ 2) * mix ν r z - (1 / r ^ 2) * (mix ν r z * ‖z‖ ^ 2) := by
+      funext z; ring
+    rw [e, integral_sub (hi1.const_mul _) (hi3.const_mul _), integral_const_mul, integral_const_mul,
+      hm] at this
+    have h2 := integral_mix_norm_sq_le hν hr
+    rw [hu, mul_one] at h2
+    have h4 : (1 / r ^ 2) * ∫ z, mix ν r z * ‖z‖ ^ 2 ≤ (1 / r ^ 2) * (2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2) :=
+      mul_le_mul_of_nonneg_left h2 (by positivity)
+    have h5 : (1 / r ^ 2) * (2 * finrank ℝ E * r ^ 2 + 2 * R ^ 2) = 2 * finrank ℝ E + 2 * R ^ 2 / r ^ 2 := by
+      field_simp
+    have h6 : 0 ≤ R ^ 2 / r ^ 2 := by positivity
+    set I2 := ∫ z, mix ν r z * ‖z‖ ^ 2
+    set I1 := ∫ z, mix ν r z * log (mix ν r z)
+    have hA : -I1 ≤ -(log (gc E r) - R ^ 2 / r ^ 2) + 1 / r ^ 2 * I2 := by linarith
+    have hB : 1 / r ^ 2 * I2 ≤ 2 * finrank ℝ E + 2 * R ^ 2 / r ^ 2 := h4.trans (le_of_eq h5)
+    calc -I1 ≤ -(log (gc E r) - R ^ 2 / r ^ 2) + 1 / r ^ 2 * I2 := hA
+      _ ≤ -(log (gc E r) - R ^ 2 / r ^ 2) + (2 * finrank ℝ E + 2 * R ^ 2 / r ^ 2) := by linarith
+      _ = -log (gc E r) + 3 * R ^ 2 / r ^ 2 + 2 * finrank ℝ E := by ring
+
 end MixOps
 end RiemannCurve
