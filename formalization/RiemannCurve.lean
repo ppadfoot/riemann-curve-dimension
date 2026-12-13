@@ -53,3 +53,4 @@ import RiemannCurve.Info2
 import RiemannCurve.Info3
 import RiemannCurve.Info4
 import RiemannCurve.Gibbs
+import RiemannCurve.Determined

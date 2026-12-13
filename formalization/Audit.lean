@@ -82,3 +82,5 @@ run_cmd do
 #print axioms RiemannCurve.cond_gibbs
 #print axioms RiemannCurve.lintegral_gibbs
 #print axioms RiemannCurve.lintegral_ccost_le
+#print axioms RiemannCurve.exists_coding_small
+#print axioms RiemannCurve.ccost_tendsto_zero
