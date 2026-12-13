@@ -67,7 +67,7 @@ Page numbers refer to the [17-page PDF](iuzhakov-riemann-curve-dimension.pdf). T
 
 - [Hausdorff dimension of Weierstrass cosine graphs for real bases](https://github.com/ppadfoot/weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24395193)
 - [Hausdorff dimension of Takagi graphs for real bases](https://github.com/ppadfoot/takagi-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.24990650)
-- [Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases](https://github.com/ppadfoot/complex-weierstrass-real-bases)
+- [Hausdorff dimensions of complex Weierstrass curves and their graphs for real bases](https://github.com/ppadfoot/complex-weierstrass-real-bases) · [Zenodo](https://doi.org/10.5281/zenodo.25134079)
 
 ## Reproducing the PDF and checking identities
 
