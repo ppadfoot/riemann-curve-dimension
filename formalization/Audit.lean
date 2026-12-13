@@ -66,3 +66,4 @@ run_cmd do
 #print axioms RiemannCurve.mixR_eq
 #print axioms RiemannCurve.deBruijn
 #print axioms RiemannCurve.ent_sub
+#print axioms RiemannCurve.fis_le
