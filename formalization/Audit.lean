@@ -43,3 +43,6 @@ run_cmd do
 #print axioms RiemannCurve.cusp
 #print axioms RiemannCurve.lemma_odd
 #print axioms RiemannCurve.theoremB
+#print axioms RiemannCurve.critical_F3
+#print axioms RiemannCurve.criticalInput
+#print axioms RiemannCurve.theoremA_of_lower

@@ -8,9 +8,10 @@ The status is stated exactly below.
 
 * the upper half of Theorem A, and the deduction of Theorem A from two explicitly stated analytic inputs;
 * §2 of the paper: the theta functions and their inversion laws, the primitives and weighted primitives, Lemma 2.1, the cylinder identity (2.4), and the cusp estimate (8.1);
-* **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle.
+* **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle;
+* **§8 in full** (`RiemannCurve.criticalInput : CriticalInput`): the critical Hausdorff measures `μH^{4/3}` of the image and the space graph and `μH^{5/4}` of every scalar graph vanish. Hence Theorem A follows from the lower input alone: `RiemannCurve.theoremA_of_lower : LowerInput → TheoremA`.
 
-The two analytic inputs of Theorem A are the lower small-ball estimates (§§3–6) and the vanishing of the critical Hausdorff measures (§8); they are not formalized yet.
+The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). It is not formalized yet.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -21,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 817 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 994 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -54,6 +55,11 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `ExceptionalUpper.lean` | The compact set `E` and `dim_H G_E(R) ≤ 1/3` from Lemma 9.1 |
 | `ExceptionalLower.lean` | The natural measure on `E`, its ball estimates, the density of free digits, and `dim_H E ≥ 1/3` |
 | `TheoremB.lean` | **Theorem B** |
+| `Gauss.lean` | The Gauss map, continued-fraction digits `wordOf n x`, cylinders `b_u([0,1])`, recovery of the digits from a point of a cylinder, and cylinder lengths |
+| `CylinderBounds.lean` | Oscillation of `F₃` on cylinders, `≲ q_u^{-3/2}` from (2.4), and `≲ q_u^{-3/2} s^{3/2}` on `b_u([0,s])` for words ending at index 4 from (8.1); comparison with the cylinder lengths |
+| `CriticalCover.lean` | Abstract part of §8: good covers, the notion of a critical set, its stability under unions, reparametrization, Lipschitz perturbation and projection, and the vanishing of `μH^{4/3}` of images and `μH^{5/4}` of scalar graphs over critical sets |
+| `CriticalCore.lean` | `critical_F3`: `[0,1]` is critical for `F₃`. Null sets are covered by disjoint cylinders; by the Lebesgue density theorem almost every point lies in index-4 sub-cylinders `b_u([0,s])` of arbitrarily large depth; the Vitali covering theorem selects a disjoint family |
+| `Critical.lean` | Transfer to `R + g` on bounded sets through (2.1) and the symmetries of `R`, and **`criticalInput`** |
 
 ### Proved unconditionally (`RiemannCurve.upper_bounds`)
 
@@ -70,7 +76,7 @@ This is the content of §7 of the paper.
 These are hypotheses of a theorem, not axioms.
 
 * `LowerInput`: `SmallBalls (observed (R+g) E) (4/3)` and `SmallBalls (observed (scalarTrack v (R+g)) E) (5/4)`. This is the lower bound for local dimensions, proved in the paper with the theta transformation, the continued-fraction dynamics and the noise estimates. The graph lower bound follows from the image lower bound by projection, and this step is proved.
-* `CriticalInput`: the three critical Hausdorff measures vanish (§8).
+* `CriticalInput`: the three critical Hausdorff measures vanish (§8). **This input is now proved** (`criticalInput`), so `theoremA_of_lower` needs only `LowerInput`.
 
 From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 
@@ -81,7 +87,6 @@ From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 ### Not yet formalized
 
 * The lower small-ball bounds (§§3–6).
-* The critical measures (§8).
 
 ## Provenance of `Framework.lean`
 

@@ -96,9 +96,10 @@ The proofs are analytical. These checks cover selected calculations only.
 The folder [formalization](formalization) holds a Lean 4 formalization (Lean v4.33.1, Mathlib `0df444a`). Run `./verify.sh` there to check it.
 
 - **Fully proved.** All upper bounds of Theorem A, without `sorry` or extra axioms: the Hölder and Parseval estimates, chaining, shift averaging, the partition of §7 and the power covers. They give Hausdorff, upper box and almost-sure upper local dimension at most 4/3 for the image and the space graph, and at most 5/4 for every scalar graph.
-- **Proved conditionally.** All of Theorem A follows from two inputs, which are stated as hypotheses rather than axioms: the lower small-ball bounds of §§3–6 and the critical-measure statement of §8.
+- **§8 is fully proved**: the critical Hausdorff measures vanish (`criticalInput`).
+- **Proved conditionally.** All of Theorem A follows from one remaining input, stated as a hypothesis rather than an axiom: the lower small-ball bounds of §§3–6 (`theoremA_of_lower : LowerInput → TheoremA`).
 - **Theorem B is fully proved**, together with the theta machinery of §2 it rests on (inversion laws, weighted primitives, Lemma 2.1, the cylinder identity, the cusp estimate (8.1)) and Lemma 9.1.
-- **Not formalized yet.** The two inputs of Theorem A named above.
+- **Not formalized yet.** The lower small-ball bounds of §§3–6.
 
 Details are in [formalization/README.md](formalization/README.md) and [formalization/verification.log](formalization/verification.log).
 
