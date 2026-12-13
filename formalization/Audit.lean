@@ -90,3 +90,6 @@ run_cmd do
 #print axioms RiemannCurve.lintegral_Mn4_le
 #print axioms RiemannCurve.lintegral_Drn2_le
 #print axioms RiemannCurve.lintegral_wMn2
+#print axioms RiemannCurve.integral_nuR_explicit
+#print axioms RiemannCurve.ibp_y
+#print axioms RiemannCurve.ibp_nuR
