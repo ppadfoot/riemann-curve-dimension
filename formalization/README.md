@@ -1,0 +1,81 @@
+# Lean formalization (partial)
+
+This folder holds a Lean 4 formalization for the preprint
+*Hausdorff dimensions of the complex Riemann curve and its graphs*.
+The status is stated exactly below.
+
+**Status.** The upper half of Theorem A is fully proved, along with the deduction of Theorem A from two explicitly stated analytic inputs.
+Those inputs are the lower small-ball estimates (§§3–6) and the vanishing of the critical Hausdorff measures (§8), and they are not formalized yet.
+Theorem B is stated but not proved.
+There is no `sorry`, `admit`, `axiom` or `native_decide`.
+Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
+
+## Toolchain
+
+* Lean `v4.33.1` (commit `819816b`), the same toolchain as the companion formalization `ppadfoot/complex-weierstrass-real-bases`.
+* Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+To check everything, run `./verify.sh`.
+It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
+`Audit.lean` collects the transitive axioms of all 222 declarations in the `RiemannCurve` namespace.
+
+## What is formalized
+
+The curve is `curve t = ∑' n, wave (freq n) t / freq n` with `freq n = (n+1)^2` and `wave m t = exp(2π i m t)`.
+In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
+
+| File | Content |
+|---|---|
+| `Curve.lean` | The series, its summability and continuity, 1-periodicity, and the symmetries `R(-t) = conj R(t)` and `R(1-t) = conj R(t)` |
+| `Statements.lean` | `TheoremA` and `TheoremB` as propositions, matching the paper's statements, together with `PackingDimension` (modified upper box form) and `scalarTrack` |
+| `Framework.lean` | Box, Hausdorff and local dimensions, `PowerCover`, `SmallBalls`, `Exact`, `Dimensions` and the observed measures. These are copied verbatim from the verified companion formalizations (see below) |
+| `Holder.lean` | Hölder bound `‖R(t+u) − R(t)‖ ≤ C_θ |u|^θ` for `0 ≤ θ < 1/2` |
+| `Parseval.lean` | Orthogonality of the harmonics on `[0,1]`, Parseval's identity `∫₀¹ ‖R(t+u) − R(t)‖² = ∑ ‖c_n(u)‖²`, and the L² modulus `≤ B_θ |u|^{2θ}` for `0 < θ < 3/4` |
+| `Chain.lean` | Finite dyadic chaining with a Hölder remainder |
+| `ShiftAverage.lean` | Averaging dyadic square sums over a uniform shift of a partition, using periodicity, and the continuous choice of a good shift |
+| `Partition.lean` | `curve_partition`: for `1/2 < θ < 3/4`, every scale `h` admits a shifted partition into pieces of length `h` with `∑ ρ_k² ≲ (Nh+3) h^{2θ−1}` (§7) |
+| `Grid.lean` | Elementary grid covers of balls in `ℝ` and `ℂ` |
+| `Covers.lean` | Power covers of the image and the space graph of `R+g` with exponent `1/θ`, and of every scalar graph `v∘(R+g)` with exponent `2−θ`, for every Lipschitz `g` and every real functional `v` |
+| `Upper.lean` | `upper_bounds`: unconditional upper bounds (see below), and `packing_of` |
+| `Reduction.lean` | `LowerInput`, `CriticalInput` and `theoremA_of_inputs : LowerInput → CriticalInput → TheoremA` |
+
+### Proved unconditionally (`RiemannCurve.upper_bounds`)
+
+Take a bounded set `E ⊂ ℝ` of positive length, any Lipschitz `g : ℝ → ℂ`, any real functional `v`, and put `f = R + g`. Then:
+
+* `dimH f(E) ≤ 4/3` and `dimH Gr_E f ≤ 4/3`, and both sets have upper box dimension at most `4/3`.
+* `dimH Gr_E(v∘f) ≤ 5/4`, and this set has upper box dimension at most `5/4`.
+* The pushforwards of normalized Lebesgue measure on `E` have upper local dimension at most `4/3`, `4/3` and `5/4` almost everywhere.
+
+This is the content of §7 of the paper.
+
+### Assumed as hypotheses in `theoremA_of_inputs`
+
+These are hypotheses of a theorem, not axioms.
+
+* `LowerInput`: `SmallBalls (observed (R+g) E) (4/3)` and `SmallBalls (observed (scalarTrack v (R+g)) E) (5/4)`. This is the lower bound for local dimensions, proved in the paper with the theta transformation, the continued-fraction dynamics and the noise estimates. The graph lower bound follows from the image lower bound by projection, and this step is proved.
+* `CriticalInput`: the three critical Hausdorff measures vanish (§8).
+
+From these inputs, `theoremA_of_inputs` derives all of Theorem A:
+
+* `Dimensions` for the image, the space graph and the scalar graphs. This covers Hausdorff dimension, two-sided box dimension and exact dimensionality.
+* Packing dimension.
+* The critical-measure statements.
+
+### Not yet formalized
+
+* The lower small-ball bounds (§§3–6).
+* The critical measures (§8).
+* Theorem B (§9).
+
+## Provenance of `Framework.lean`
+
+`Framework.lean` is copied verbatim from the following files of `ppadfoot/complex-weierstrass-real-bases` at revision `f2892777`:
+
+* `Dimension.lean` (the definition of `LocalRate`)
+* `Covers.lean`, `Local.lean`, `Mass.lean`, `Box.lean`, `Targets.lean`, `SliceCover.lean`, `Comparison.lean`, `Projection.lean` and `Curve.lean`
+
+It also includes two lemmas of `Weierstrass/LocalDimension.lean` from `ppadfoot/weierstrass-real-bases`.
+Weierstrass-specific results are omitted, and the namespace is renamed.
+The files are vendored so that the project does not have to compile the whole real Weierstrass development, which those modules import.
+The definitions are identical, so `Dimensions`, `BoxDimension`, `Exact` and the rest mean exactly what they mean in the companion.

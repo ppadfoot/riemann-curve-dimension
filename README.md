@@ -89,7 +89,17 @@ python3 checks/check_theta.py
 - [verify_identities.py](checks/verify_identities.py) checks symbolic identities, the finite state permutations, the rotation, the parity labels and the dimension exponents.
 - [check_theta.py](checks/check_theta.py) compares both sides of equation (2.3) at 72 choices of parameters for each of two Fourier truncations.
 
-The proofs are analytical. These checks cover selected calculations only. This preprint has no accompanying Lean formalization.
+The proofs are analytical. These checks cover selected calculations only.
+
+## Lean formalization (partial)
+
+The folder [formalization](formalization) holds a Lean 4 formalization (Lean v4.33.1, Mathlib `0df444a`). Run `./verify.sh` there to check it.
+
+- **Fully proved.** All upper bounds of Theorem A, without `sorry` or extra axioms: the Hölder and Parseval estimates, chaining, shift averaging, the partition of §7 and the power covers. They give Hausdorff, upper box and almost-sure upper local dimension at most 4/3 for the image and the space graph, and at most 5/4 for every scalar graph.
+- **Proved conditionally.** All of Theorem A follows from two inputs, which are stated as hypotheses rather than axioms: the lower small-ball bounds of §§3–6 and the critical-measure statement of §8.
+- **Not formalized yet.** Those two inputs and Theorem B.
+
+Details are in [formalization/README.md](formalization/README.md) and [formalization/verification.log](formalization/verification.log).
 
 ## Acknowledgement of assistance
 

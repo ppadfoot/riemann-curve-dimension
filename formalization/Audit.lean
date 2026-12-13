@@ -1,0 +1,39 @@
+import RiemannCurve
+import Lean.Util.CollectAxioms
+import Lean.Compiler.Old
+import Lean.Elab.Command
+
+/-! Audit transitive axiom dependencies of every declaration in `RiemannCurve`
+(adapted from the companion's `Audit.lean`). -/
+open Lean Elab Command in
+set_option maxHeartbeats 20000000 in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  let mut proofs : Nat := 0
+  let mut observed : Array Name := #[]
+  for (name, info) in env.constants.toList do
+    if !(`RiemannCurve).isPrefixOf name then continue
+    if info.isUnsafe then
+      match Compiler.isUnsafeRecName? name with
+      | some parent =>
+        if let some checked := env.find? parent then
+          unless checked.isUnsafe do continue
+      | none => pure ()
+      throwError "unsafe project declaration: {name}"
+    count := count + 1
+    if info.isTheorem then proofs := proofs + 1
+    for ax in ← collectAxioms name do
+      unless allowed.contains ax do throwError "unexpected axiom {ax} in {name}"
+      unless observed.contains ax do observed := observed.push ax
+  if count == 0 then throwError "empty namespace"
+  logInfo m!"Theorem declarations in scope: {proofs}."
+  logInfo m!"Checked {count} declarations in RiemannCurve. Transitive axioms: {observed}."
+
+#print axioms RiemannCurve.integral_norm_sq_increment
+#print axioms RiemannCurve.curve_partition
+#print axioms RiemannCurve.image_cover
+#print axioms RiemannCurve.scalar_cover
+#print axioms RiemannCurve.upper_bounds
+#print axioms RiemannCurve.theoremA_of_inputs
