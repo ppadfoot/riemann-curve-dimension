@@ -1,8 +1,8 @@
 Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 (toolchain built from the v4.33.1 source tag; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 built from source)
-Build completed successfully (3277 jobs).
-Theorem declarations in scope: 2343.
-Checked 2899 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
+Build completed successfully (3278 jobs).
+Theorem declarations in scope: 2411.
+Checked 2972 declarations in RiemannCurve. Transitive axioms: [propext, Classical.choice, Quot.sound].
 'RiemannCurve.integral_norm_sq_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.curve_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.image_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -89,3 +89,5 @@ Checked 2899 declarations in RiemannCurve. Transitive axioms: [propext, Classica
 'RiemannCurve.smallBalls_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.mass_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RiemannCurve.smallBalls_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.lowerInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiemannCurve.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]

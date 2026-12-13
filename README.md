@@ -103,15 +103,16 @@ python3 checks/check_theta.py
 
 The proofs are analytical. These checks cover selected calculations only.
 
-## Lean formalization (partial)
+## Lean formalization
 
-The folder [formalization](formalization) holds a Lean 4 formalization (Lean v4.33.1, Mathlib `0df444a`). Run `./verify.sh` there to check it.
+The folder [formalization](formalization) holds a complete Lean 4 formalization of Theorems A and B (Lean v4.33.1, Mathlib `0df444a`). Run `./verify.sh` there to check it.
 
-- **Fully proved.** All upper bounds of Theorem A, without `sorry` or extra axioms: the Hölder and Parseval estimates, chaining, shift averaging, the partition of §7 and the power covers. They give Hausdorff, upper box and almost-sure upper local dimension at most 4/3 for the image and the space graph, and at most 5/4 for every scalar graph.
-- **§8 is fully proved**: the critical Hausdorff measures vanish (`criticalInput`).
-- **Proved conditionally.** All of Theorem A follows from one remaining input, stated as a hypothesis rather than an axiom: the lower small-ball bounds of §§3–6 (`theoremA_of_lower : LowerInput → TheoremA`).
-- **Theorem B is fully proved**, together with the theta machinery of §2 it rests on (inversion laws, weighted primitives, Lemma 2.1, the cylinder identity, the cusp estimate (8.1)) and Lemma 9.1.
-- **Not formalized yet.** The lower small-ball bounds of §§3–6.
+- **Theorem A is fully proved** (`RiemannCurve.theoremA : TheoremA`), without `sorry` or extra axioms:
+  - the upper bounds of §7: Hölder and Parseval estimates, chaining, shift averaging, the partition and the power covers;
+  - the vanishing of the critical Hausdorff measures of §8 (`criticalInput`);
+  - the lower small-ball bounds of §§3–6 (`lowerInput`): the natural extension and its ergodicity, Birkhoff's ergodic theorem, the rank dichotomy, de Bruijn's identity, the noise estimate (Proposition 4.1), the entropy theorem (Theorem 5.1), continuous codings (Lemma 6.1) and the transfer to the curve.
+- **Theorem B is fully proved** (`RiemannCurve.theoremB : TheoremB`), together with the theta machinery of §2 it rests on (inversion laws, weighted primitives, Lemma 2.1, the cylinder identity, the cusp estimate (8.1)) and Lemma 9.1.
+- Every one of the 2972 declarations depends only on `propext`, `Classical.choice` and `Quot.sound`.
 
 Details are in [formalization/README.md](formalization/README.md) and [formalization/verification.log](formalization/verification.log).
 

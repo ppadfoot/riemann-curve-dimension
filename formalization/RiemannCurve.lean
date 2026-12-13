@@ -75,3 +75,4 @@ import RiemannCurve.Transfer3
 import RiemannCurve.Transfer4
 import RiemannCurve.Transfer5
 import RiemannCurve.Transfer6
+import RiemannCurve.Lower

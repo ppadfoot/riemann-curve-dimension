@@ -117,3 +117,5 @@ run_cmd do
 #print axioms RiemannCurve.smallBalls_two
 #print axioms RiemannCurve.mass_graph
 #print axioms RiemannCurve.smallBalls_graph
+#print axioms RiemannCurve.lowerInput
+#print axioms RiemannCurve.theoremA

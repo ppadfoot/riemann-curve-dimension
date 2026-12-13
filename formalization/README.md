@@ -1,17 +1,19 @@
-# Lean formalization (partial)
+# Lean formalization
 
-This folder holds a Lean 4 formalization for the preprint
+This folder holds a complete Lean 4 formalization of the two main theorems of the preprint
 *Hausdorff dimensions of the complex Riemann curve and its graphs*.
-The status is stated exactly below.
 
-**Status.** The following parts are fully proved:
+**Status.** Both main theorems are fully proved:
 
-* the upper half of Theorem A, and the deduction of Theorem A from two explicitly stated analytic inputs;
-* §2 of the paper: the theta functions and their inversion laws, the primitives and weighted primitives, Lemma 2.1, the cylinder identity (2.4), and the cusp estimate (8.1);
-* **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle;
-* **§8 in full** (`RiemannCurve.criticalInput : CriticalInput`): the critical Hausdorff measures `μH^{4/3}` of the image and the space graph and `μH^{5/4}` of every scalar graph vanish. Hence Theorem A follows from the lower input alone: `RiemannCurve.theoremA_of_lower : LowerInput → TheoremA`.
+* **Theorem A** (`RiemannCurve.theoremA : TheoremA`): for every bounded Borel set `E` of positive length, every Lipschitz perturbation `g` and every nonzero real functional `v`, the image of `R + g` and its space graph have Hausdorff, box and packing dimension `4/3`, the scalar graph of `v ∘ (R + g)` has dimension `5/4`, the observed measures are exact dimensional, and the critical Hausdorff measures vanish;
+* **Theorem B** (`RiemannCurve.theoremB : TheoremB`): the compact exceptional set of times.
 
-The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), **Lemma 3.1** (the natural extension preserves the stationary measure and is ergodic: `measurePreserving_Smap`, `ergodic_Smap`), **Lemma 3.2** (`lemma_nonconstant`), **Lemma 3.3** (`lemma_tangent`) Birkhoff's pointwise ergodic theorem (`birkhoff_ergodic`, not in Mathlib) and the rank dichotomy of Proposition 3.4, for a real observation (`rank_dichotomy_one`) and for the planar observation (`rank_dichotomy_two`, rank one is excluded by the rotation through π/4), are proved, and rank zero determines the argument as a Borel function of `(s, V)` by Lemma 3.3 and the Lusin–Souslin theorem (`x_determined_one`, `x_determined_two`). For §§4–5, the Gaussian kernel on a Euclidean space, Gaussian mixtures with the heat equation, and **de Bruijn's identity** for their differential entropy (`deBruijn`, `ent_sub`) the Fisher information bound (`fis_le`), the behaviour of entropy under scaling and affine maps (`ent_smul`, `ent_map_affine`), and the conditional laws of the observation with their digit decomposition and the rescaling identity behind (2.6) (`nuS_sum`, `nuS_Ia_eq`), entropy bounds (`ent_bounds`), measurability of the conditional entropies, and the disintegration of the stationary measure along `(k, y)` (`integral_mS_disint`, `integral_rho_Phi`), and the averaged coding-cost identity `E[cost] = χ − B̄(r)` with `B̄(r) ≤ χ`, `B̄(r) ≤ d·E L` and `χ = 2 E log(a+y)` (`integral_ccost`, `Bbar_le_chi`, `Bbar_le_EL`, `chi_eq`), the sharpness criterion `E fis → 0 ⇒ B̄(r) → d·E L` (`Bbar_tendsto`), the Gibbs inequality for the digit posterior (`lintegral_ccost_le`), and the vanishing of the coding cost when the digit is a Borel function of `(s, V)` (`ccost_tendsto_zero`) are proved, and so is **Proposition 4.1** (the noise estimate: `E[χ MᵀCM] → 0` for every cutoff, `tendsto_T0`, and, when the conditional covariance `C` is positive definite almost surely, `E fis(ν_s, ρ) → 0`, `fis_tendsto_zero`), and so is **Theorem 5.1** in the form used later: the planar covariance has rank zero (`rank_zero_two`) and a real observation has full rank with coding cost tending to `χ/4` (`rank_full_one`, `ccost_tendsto_quarter`), together with **Lemma 6.1**, continuous codings of cost at most `ε` (`exists_coding_two`) and `χ/4 + ε` (`exists_coding_one`). The transfer of §6 is proved for the base curve `t ↦ P f_{(3,Id),0}(t) + g(t)` on `(0,1)` with Lipschitz `g`: small balls of exponent `4/3` for the planar image (`smallBalls_two`) and `5/4` for the graph of every nonzero real observation (`smallBalls_graph`), via Birkhoff averages along the orbit from `y = 0`, the coding tree and the comparison theorem; the reduction of `LowerInput` to the base curve (§6.3) remains.
+The proof of Theorem A is assembled as `theoremA_of_inputs lowerInput criticalInput`:
+
+* the upper bounds and the box and packing dimensions (§7, `upper_bounds`);
+* the vanishing of the critical Hausdorff measures (§8, `criticalInput`);
+* the lower small-ball estimates (§§3–6, `lowerInput`): the natural extension and its ergodicity (Lemma 3.1), the nonconstancy and tangent lemmas (Lemmas 3.2, 3.3), Birkhoff's pointwise ergodic theorem (`birkhoff_ergodic`, not in Mathlib), the rank dichotomy (Proposition 3.4), de Bruijn's identity and the Fisher information bound, the averaged coding-cost identity `E[cost] = χ − B̄(r)`, the noise estimate (**Proposition 4.1**, `fis_tendsto_zero`), the entropy theorem (**Theorem 5.1**: rank zero for the planar observation, full rank and coding cost `χ/4` for a real observation), continuous codings (**Lemma 6.1**), and the transfer to the original curve (§6: Birkhoff averages along the orbit from `y = 0`, the coding tree, the mass bounds, the Besicovitch comparison theorem, and the return to the given normalization).
+
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -22,7 +24,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 2899 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 2972 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -104,6 +106,7 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `Transfer4.lean` | Transfer: good sets, uniform prediction errors, small balls for the observed curve (`smallBalls_Fc`) |
 | `Transfer5.lean` | Transfer: exponent `4/3` for the planar image (`smallBalls_two`), two cylinders meet a short interval, the mass bound for the graph |
 | `Transfer6.lean` | Transfer: exponent `5/4` for the scalar graph (`smallBalls_graph`) |
+| `Lower.lean` | §6.3: small balls under absolute continuity, bi-Lipschitz maps and finite covers; the curve on half periods as a similarity image of the base curve; **`lowerInput : LowerInput`** and **`theoremA : TheoremA`** |
 | `Birkhoff.lean` | **Birkhoff's pointwise ergodic theorem** for ergodic maps of probability spaces, via Garsia's maximal ergodic lemma (`maximal_lemma`, `birkhoff_ergodic`) |
 | `Tangent.lean` | **Lemma 3.3**: the cancellation `D_{l-1} - c D_0 = -∫ ∂_t c D_0`, a chart around each coincidence on which the parameter is a function of `z` with zero derivative (Sard), a countable cover, and Fubini |
 
@@ -117,12 +120,10 @@ Take a bounded set `E ⊂ ℝ` of positive length, any Lipschitz `g : ℝ → �
 
 This is the content of §7 of the paper.
 
-### Assumed as hypotheses in `theoremA_of_inputs`
+### The two analytic inputs
 
-These are hypotheses of a theorem, not axioms.
-
-* `LowerInput`: `SmallBalls (observed (R+g) E) (4/3)` and `SmallBalls (observed (scalarTrack v (R+g)) E) (5/4)`. This is the lower bound for local dimensions, proved in the paper with the theta transformation, the continued-fraction dynamics and the noise estimates. The graph lower bound follows from the image lower bound by projection, and this step is proved.
-* `CriticalInput`: the three critical Hausdorff measures vanish (§8). **This input is now proved** (`criticalInput`), so `theoremA_of_lower` needs only `LowerInput`.
+* `LowerInput`: `SmallBalls (observed (R+g) E) (4/3)` and `SmallBalls (observed (scalarTrack v (R+g)) E) (5/4)`, the lower bound for local dimensions (§§3–6). It is proved as `lowerInput` (`Lower.lean`, built on `Rank*`, `Info*`, `Noise*`, `Entropy`, `Coding` and `Transfer*`).
+* `CriticalInput`: the three critical Hausdorff measures vanish (§8). It is proved as `criticalInput`.
 
 From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 
@@ -130,9 +131,7 @@ From these inputs, `theoremA_of_inputs` derives all of Theorem A:
 * Packing dimension.
 * The critical-measure statements.
 
-### Not yet formalized
-
-* The lower small-ball bounds (§§3–6).
+The final statement is `theoremA : TheoremA := theoremA_of_lower lowerInput`.
 
 ## Provenance of `Framework.lean`
 
