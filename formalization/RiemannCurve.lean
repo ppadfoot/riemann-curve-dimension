@@ -67,3 +67,5 @@ import RiemannCurve.Noise10
 import RiemannCurve.Noise11
 import RiemannCurve.Noise12
 import RiemannCurve.Noise13
+import RiemannCurve.Entropy
+import RiemannCurve.Coding

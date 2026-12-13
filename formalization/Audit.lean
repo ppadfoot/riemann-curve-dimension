@@ -102,3 +102,9 @@ run_cmd do
 #print axioms RiemannCurve.T0_bound
 #print axioms RiemannCurve.tendsto_T0
 #print axioms RiemannCurve.fis_tendsto_zero
+#print axioms RiemannCurve.rank_zero_two
+#print axioms RiemannCurve.exists_coding_two
+#print axioms RiemannCurve.rank_full_one
+#print axioms RiemannCurve.ccost_tendsto_quarter
+#print axioms RiemannCurve.exists_coding_le
+#print axioms RiemannCurve.exists_coding_one
