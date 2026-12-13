@@ -60,3 +60,5 @@ run_cmd do
 #print axioms RiemannCurve.G_rel
 #print axioms RiemannCurve.rank_dichotomy_one
 #print axioms RiemannCurve.rank_dichotomy_two
+#print axioms RiemannCurve.x_determined_one
+#print axioms RiemannCurve.x_determined_two
