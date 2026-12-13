@@ -87,3 +87,6 @@ run_cmd do
 #print axioms RiemannCurve.hasDerivAt_Mn
 #print axioms RiemannCurve.norm_Drn_le
 #print axioms RiemannCurve.Hn_Drn_sq_le
+#print axioms RiemannCurve.lintegral_Mn4_le
+#print axioms RiemannCurve.lintegral_Drn2_le
+#print axioms RiemannCurve.lintegral_wMn2

@@ -22,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 2319 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 2411 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -85,6 +85,8 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `Determined.lean` | Gaussian averages at vanishing noise, explicit continuous class probabilities with tail weights, and **vanishing coding cost** when the digit is determined by `(s, V)` (`exists_coding_small`, `ccost_tendsto_zero`) |
 | `Noise1.lean` | Noise estimate, kernel calculus: parameter derivatives of the observation and the density, the joint density `Hn` of `(y, Q_r)`, the posterior mean `Mn` of the noise and their `y`-derivatives (`hasDerivAt_Hn`, `hasDerivAt_Nn`, `hasDerivAt_Mn`) |
 | `Noise2.lean` | Noise estimate, pointwise bounds: posterior moments, Cauchy–Schwarz, the fourth moment of `Mn`, and the bound `‖r ∂_y M‖ ≤ C(1 + E[|Z|² ∣ y, Q])` (`norm_Drn_le`, `Hn_Drn_sq_le`) |
+| `Noise3.lean` | Noise estimate: the noisy probability space `mS ⊗ N(0, r²I)`, conversion of noisy expectations to kernel integrals, Gaussian moments, and uniform moment bounds `E|M|⁴ ≤ m₄`, `E|r ∂_y M|² ≤ C` (`lintegral_Mn4_le`, `lintegral_Drn2_le`) |
+| `Noise4.lean` | Noise estimate: the second moment of the posterior mean equals the conditional Fisher information (`lintegral_wMn2`, `lintegral_Mn2_le`) |
 | `Birkhoff.lean` | **Birkhoff's pointwise ergodic theorem** for ergodic maps of probability spaces, via Garsia's maximal ergodic lemma (`maximal_lemma`, `birkhoff_ergodic`) |
 | `Tangent.lean` | **Lemma 3.3**: the cancellation `D_{l-1} - c D_0 = -∫ ∂_t c D_0`, a chart around each coincidence on which the parameter is a function of `z` with zero derivative (Sard), a countable cover, and Fubini |
 
