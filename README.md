@@ -4,7 +4,9 @@ Contact email: <yuzhakovtimofei@gmail.com>
 
 **Timofei Iuzhakov** · Preprint v1.1.0 · 12 December 2026
 
-[Article and abstract](https://ppadfoot.github.io/riemann-curve-dimension/) · [Zenodo preprint (DOI 10.5281/zenodo.25130248)](https://doi.org/10.5281/zenodo.25130248) · [Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://zenodo.org/records/25130248/files/iuzhakov-riemann-curve-dimension.pdf?download=1) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
+[Article and abstract](https://ppadfoot.github.io/riemann-curve-dimension/) · [Zenodo preprint (DOI 10.5281/zenodo.25130248)](https://doi.org/10.5281/zenodo.25130248) · [Read the paper](iuzhakov-riemann-curve-dimension.pdf) · [Download PDF](https://zenodo.org/records/25130248/files/iuzhakov-riemann-curve-dimension.pdf?download=1) · [LaTeX source](iuzhakov-riemann-curve-dimension.tex) · [BibTeX](CITATION.bib) · [Citation metadata](CITATION.cff) · [Author website](https://ppadfoot.github.io/) · [All four papers on fractal geometry](https://ppadfoot.github.io/weierstrass-real-bases/papers/)
+
+The [web edition](https://ppadfoot.github.io/riemann-curve-dimension/iuzhakov-riemann-curve-dimension-web.pdf) makes the DOI of each companion paper visible in the bibliography. [Web edition source](iuzhakov-riemann-curve-dimension-web.tex). The original PDF and LaTeX source of the Zenodo release are unchanged.
 
 ## The complex Riemann curve
 
@@ -50,6 +52,8 @@ $$
 $$
 
 For this same set, all three formulas in [Conjecture 6.2(i) of Lai, Lau and Zhang](https://arxiv.org/html/2603.05986v2#S6) predict $4/9$ when $a=b=2$. Since $1/3 < 4/9$, this single compact set contradicts all three predictions. [Theorem B, p. 2](iuzhakov-riemann-curve-dimension.pdf#page=2)
+
+In the notation of Lai, Lau and Zhang, $R=R_{2,2}$ and $S=\widetilde R_{2,2}$. Part (iii) requires equal box and Hausdorff dimensions of the time set. The example has upper box dimension one, so this extra condition fails.
 
 ## How the proof works
 
