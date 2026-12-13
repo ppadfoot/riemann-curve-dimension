@@ -14,3 +14,7 @@ import RiemannCurve.Theta
 import RiemannCurve.ThetaPrimitive
 import RiemannCurve.WeightedPrimitive
 import RiemannCurve.LemmaTheta
+import RiemannCurve.Cylinder
+import RiemannCurve.Words
+import RiemannCurve.Cusp
+import RiemannCurve.CuspBound
