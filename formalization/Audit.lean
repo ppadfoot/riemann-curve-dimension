@@ -46,3 +46,7 @@ run_cmd do
 #print axioms RiemannCurve.critical_F3
 #print axioms RiemannCurve.criticalInput
 #print axioms RiemannCurve.theoremA_of_lower
+#print axioms RiemannCurve.wPrim_real
+#print axioms RiemannCurve.hasDerivAt_Dn
+#print axioms RiemannCurve.fS_word
+#print axioms RiemannCurve.lemma_nonconstant

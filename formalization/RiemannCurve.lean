@@ -28,3 +28,7 @@ import RiemannCurve.CylinderBounds
 import RiemannCurve.CriticalCover
 import RiemannCurve.CriticalCore
 import RiemannCurve.Critical
+import RiemannCurve.RealPrim
+import RiemannCurve.Weights
+import RiemannCurve.States
+import RiemannCurve.NonConstant

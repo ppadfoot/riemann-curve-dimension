@@ -11,7 +11,7 @@ The status is stated exactly below.
 * **Theorem B in full** (`RiemannCurve.theoremB : TheoremB`): Lemma 9.1, the digit construction of the compact exceptional set, the upper bound by covers at the scales `3^{-3 k_j}`, and the lower bound `dim E ≥ 1/3` by the mass distribution principle;
 * **§8 in full** (`RiemannCurve.criticalInput : CriticalInput`): the critical Hausdorff measures `μH^{4/3}` of the image and the space graph and `μH^{5/4}` of every scalar graph vanish. Hence Theorem A follows from the lower input alone: `RiemannCurve.theoremA_of_lower : LowerInput → TheoremA`.
 
-The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). It is not formalized yet.
+The one remaining analytic input of Theorem A is the lower small-ball estimate (§§3–6). Its formalization is in progress: the parameter derivatives `∂_y^n F_{i,y}`, the finite states with identity (2.6) and the cylinder identity (2.7), and **Lemma 3.2** (`lemma_nonconstant`) are proved; Lemma 3.3, the stationary dynamics, the noise estimate, the entropy theorem and the transfer are not yet formalized.
 There is no `sorry`, `admit`, `axiom` or `native_decide`.
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`; see [verification.log](verification.log).
 
@@ -22,7 +22,7 @@ Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`
 
 To check everything, run `./verify.sh`.
 It greps for proof bypasses, runs `lake build`, and runs `Audit.lean`.
-`Audit.lean` collects the transitive axioms of all 994 declarations in the `RiemannCurve` namespace.
+`Audit.lean` collects the transitive axioms of all 1210 declarations in the `RiemannCurve` namespace.
 
 ## What is formalized
 
@@ -60,6 +60,10 @@ In other words, `R(t) = ∑ n⁻² e^{2π i n² t}`.
 | `CriticalCover.lean` | Abstract part of §8: good covers, the notion of a critical set, its stability under unions, reparametrization, Lipschitz perturbation and projection, and the vanishing of `μH^{4/3}` of images and `μH^{5/4}` of scalar graphs over critical sets |
 | `CriticalCore.lean` | `critical_F3`: `[0,1]` is critical for `F₃`. Null sets are covered by disjoint cylinders; by the Lebesgue density theorem almost every point lies in index-4 sub-cylinders `b_u([0,s])` of arbitrarily large depth; the Vitali covering theorem selects a disjoint family |
 | `Critical.lean` | Transfer to `R + g` on bounded sets through (2.1) and the symmetries of `R`, and **`criticalInput`** |
+| `RealPrim.lean` | The integration by parts formula (2.2) for `F_{i,y}` on `[0,1]` |
+| `Weights.lean` | The parameter derivatives `D_n = ∂_y^n F_{i,y}` in integration by parts form, with `∂_y D_n = D_{n+1}` |
+| `States.lean` | Finite states `(i, O)`, the digit action `P_a`, identity (2.6) and the cylinder identity (2.7) with states |
+| `NonConstant.lean` | **Lemma 3.2**: no nonzero real functional of `F_i` is constant on a subinterval of `[0,1]` |
 
 ### Proved unconditionally (`RiemannCurve.upper_bounds`)
 
